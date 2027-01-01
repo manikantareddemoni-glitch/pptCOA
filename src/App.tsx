@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useState } from "react";
-import { ChevronLeft, ChevronRight, Maximize2, Minimize2, Printer } from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronRight, Maximize2, Minimize2, Printer } from "lucide-react";
 import { SLIDES } from "./data/presentationData";
 import { SlideBodyContent } from "./components/SlideContent";
+import { AnimatedBackdrop } from "./components/AnimatedBackdrop";
 
 export function App() {
   const [slideIdx, setSlideIdx] = useState(0);
   const [navDir, setNavDir] = useState<"next" | "prev">("next");
+  const [menuOpen, setMenuOpen] = useState(false);
   const [scale, setScale] = useState(1);
   const [isFullscreen, setIsFullscreen] = useState(false);
 
@@ -14,10 +16,13 @@ export function App() {
 
   const goPrev = useCallback(() => {
     setNavDir("prev");
+    setMenuOpen(false);
     setSlideIdx((i) => Math.max(0, i - 1));
   }, []);
+
   const goNext = useCallback(() => {
     setNavDir("next");
+    setMenuOpen(false);
     setSlideIdx((i) => Math.min(total - 1, i + 1));
   }, [total]);
 
@@ -34,7 +39,7 @@ export function App() {
   useEffect(() => {
     const computeScale = () => {
       const availW = window.innerWidth - 48;
-      const availH = window.innerHeight - 86;
+      const availH = window.innerHeight - 84;
       const next = Math.min(availW / 1280, availH / 720, 1.35);
       setScale(Math.max(0.35, next));
     };
@@ -45,7 +50,7 @@ export function App() {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.target instanceof HTMLSelectElement || e.target instanceof HTMLInputElement) return;
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement) return;
       if (e.key === "ArrowRight" || e.key === " ") {
         e.preventDefault();
         goNext();
@@ -54,6 +59,8 @@ export function App() {
         goPrev();
       } else if (e.key.toLowerCase() === "f") {
         toggleFullscreen();
+      } else if (e.key === "Escape") {
+        setMenuOpen(false);
       }
     };
     window.addEventListener("keydown", onKey);
@@ -62,7 +69,8 @@ export function App() {
 
   return (
     <div className="ppt-shell">
-      <div className="ppt-stage">
+      <AnimatedBackdrop />
+      <div className="ppt-stage" onClick={() => menuOpen && setMenuOpen(false)}>
         <div
           className="ppt-scaler"
           style={{
@@ -71,17 +79,17 @@ export function App() {
           }}
         >
           <div className="ppt-slide" style={{ transform: `scale(${scale})` }}>
-            {/* Top Navy Header */}
+            {/* Minimal Executive Header */}
             <header className="ppt-header">
               <div className="ppt-header-title">
-                COA Topic #4: 4-Bit Register Transfer, Common Bus &amp; ALU System
+                COA Topic #4 — 4-Bit Register Transfer, Common Bus &amp; ALU System
               </div>
               <div className="ppt-header-meta">
-                Learning Group 1 (LG-1) &nbsp;|&nbsp; Slide {String(slide.id).padStart(2, "0")} of {total}
+                LG-1 &nbsp;|&nbsp; {String(slide.id).padStart(2, "0")} / {total}
               </div>
             </header>
 
-            {/* Slide Content */}
+            {/* Slide Content with Directional Transition */}
             <main key={slide.id} className={`ppt-body ${navDir === "next" ? "dir-next" : "dir-prev"}`}>
               {slideIdx > 0 && (
                 <div className="ppt-slide-heading">
@@ -107,44 +115,54 @@ export function App() {
         </div>
       </div>
 
-      {/* Simple Bottom Navigation Bar */}
-      <nav className="ppt-navbar" aria-label="Slide Navigation">
-        <div className="ppt-nav-group">
-          <button className="nav-btn" onClick={goPrev} disabled={slideIdx === 0}>
-            <ChevronLeft size={16} /> Previous
-          </button>
+      {/* Minimal Floating White Control Pill */}
+      <nav className="ppt-pill-dock" aria-label="Slide Controls">
+        <button className="pill-ctrl-btn" onClick={goPrev} disabled={slideIdx === 0} title="Previous Slide (←)">
+          <ChevronLeft size={16} /> Prev
+        </button>
 
-          <select
-            className="slide-select"
-            value={slideIdx}
-            onChange={(e) => {
-              const target = Number(e.target.value);
-              setNavDir(target >= slideIdx ? "next" : "prev");
-              setSlideIdx(target);
-            }}
-            aria-label="Select Slide"
+        <div className="slide-menu-wrap">
+          <button
+            className="pill-ctrl-btn"
+            onClick={() => setMenuOpen((o) => !o)}
+            title="Jump to Slide"
           >
-            {SLIDES.map((s, idx) => (
-              <option key={s.id} value={idx}>
-                {String(s.id).padStart(2, "0")}. {s.title}
-              </option>
-            ))}
-          </select>
-
-          <button className="nav-btn primary" onClick={goNext} disabled={slideIdx === total - 1}>
-            Next <ChevronRight size={16} />
+            {String(slide.id).padStart(2, "0")} / {total} <ChevronDown size={14} />
           </button>
+
+          {menuOpen && (
+            <div className="slide-menu-popover">
+              {SLIDES.map((s, idx) => (
+                <button
+                  key={s.id}
+                  className={`slide-menu-item ${idx === slideIdx ? "active" : ""}`}
+                  onClick={() => {
+                    setNavDir(idx >= slideIdx ? "next" : "prev");
+                    setSlideIdx(idx);
+                    setMenuOpen(false);
+                  }}
+                >
+                  <span style={{ opacity: 0.7 }}>{String(s.id).padStart(2, "0")}</span>
+                  <span>{s.title}</span>
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
-        <div className="ppt-nav-group">
-          <button className="nav-btn" onClick={() => window.print()} title="Print or Save Slide as PDF">
-            <Printer size={15} /> Print / PDF
-          </button>
-          <button className="nav-btn" onClick={toggleFullscreen} title="Toggle Fullscreen (F)">
-            {isFullscreen ? <Minimize2 size={15} /> : <Maximize2 size={15} />}
-            {isFullscreen ? "Exit Fullscreen" : "Fullscreen"}
-          </button>
-        </div>
+        <button className="pill-ctrl-btn solid" onClick={goNext} disabled={slideIdx === total - 1} title="Next Slide (→ / Space)">
+          Next <ChevronRight size={16} />
+        </button>
+
+        <div className="dock-sep" />
+
+        <button className="pill-ctrl-btn" onClick={() => window.print()} title="Print or Save as PDF">
+          <Printer size={15} />
+        </button>
+
+        <button className="pill-ctrl-btn" onClick={toggleFullscreen} title="Toggle Fullscreen (F)">
+          {isFullscreen ? <Minimize2 size={15} /> : <Maximize2 size={15} />}
+        </button>
       </nav>
     </div>
   );

@@ -1,18 +1,19 @@
 :root {
-  --bg-outer: linear-gradient(135deg, #0F172A 0%, #1E293B 55%, #172554 100%);
+  --bg-outer: #EEF2F7;
   --bg-slide: #FFFFFF;
+  --bg-card: rgba(255, 255, 255, 0.88);
   --bg-soft: #F8FAFC;
-  --navy: #1E3A8A;
-  --blue: #2563EB;
-  --sky: #0EA5E9;
-  --navy-light: #EFF6FF;
-  --navy-border: #BFDBFE;
-  --text-dark: #0F172A;
-  --text-muted: #475569;
+  --ink: #0F172A;
+  --ink-secondary: #334155;
+  --ink-muted: #64748B;
   --border: #E2E8F0;
-  --green: #15803D;
-  --green-bg: #F0FDF4;
-  --green-border: #86EFAC;
+  --border-strong: #CBD5E1;
+  --emerald: #059669;
+  --emerald-soft: #ECFDF5;
+  --emerald-border: #6EE7B7;
+  --teal: #0D9488;
+  --violet: #4F46E5;
+  --amber: #B45309;
 }
 
 *,
@@ -29,9 +30,16 @@ body,
   width: 100%;
   height: 100%;
   background: var(--bg-outer);
-  color: var(--text-dark);
+  color: var(--ink);
   font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
+}
+
+.bg-mesh-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
 }
 
 .ppt-shell {
@@ -39,16 +47,22 @@ body,
   height: 100%;
   display: flex;
   flex-direction: column;
-  background: var(--bg-outer);
+  background:
+    radial-gradient(circle at 15% 18%, rgba(16, 185, 129, 0.10), transparent 45%),
+    radial-gradient(circle at 85% 82%, rgba(99, 102, 241, 0.10), transparent 50%),
+    linear-gradient(135deg, #F1F5F9 0%, #ECFEFF 50%, #EEF2FF 100%);
+  position: relative;
 }
 
 /* Main Slide Viewport */
 .ppt-stage {
+  position: relative;
+  z-index: 1;
   flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 16px 24px;
+  padding: 18px 24px 68px;
   min-height: 0;
 }
 
@@ -63,58 +77,71 @@ body,
   left: 0;
   width: 1280px;
   height: 720px;
-  background: radial-gradient(circle at 96% 8%, rgba(37, 99, 235, 0.05) 0%, transparent 42%), #FFFFFF;
+  background:
+    radial-gradient(circle at 92% 10%, rgba(16, 185, 129, 0.08) 0%, transparent 42%),
+    radial-gradient(circle at 10% 88%, rgba(79, 70, 229, 0.08) 0%, transparent 45%),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 250, 252, 0.96) 100%);
   border-radius: 14px;
-  box-shadow: 0 22px 60px rgba(2, 6, 23, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.14);
+  box-shadow: 0 18px 50px rgba(15, 23, 42, 0.09), 0 0 0 1px rgba(15, 23, 42, 0.08);
   display: flex;
   flex-direction: column;
   overflow: hidden;
   transform-origin: top left;
 }
 
-/* Sleek Gradient Header */
+/* Subtle Animated Aurora Glow inside Slide */
+.ppt-slide::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: conic-gradient(from 0deg at 50% 50%, transparent 0deg, rgba(16, 185, 129, 0.05) 90deg, transparent 180deg, rgba(99, 102, 241, 0.05) 270deg, transparent 360deg);
+  animation: auroraSpin 24s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes auroraSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Clean Light Glass Header */
 .ppt-header {
-  height: 66px;
-  min-height: 66px;
-  background: linear-gradient(90deg, #0F172A 0%, #1E3A8A 55%, #2563EB 100%);
-  color: #FFFFFF;
+  position: relative;
+  z-index: 2;
+  height: 56px;
+  min-height: 56px;
+  background: rgba(255, 255, 255, 0.78);
+  border-bottom: 1px solid var(--border);
   padding: 0 44px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  position: relative;
-}
-
-.ppt-header::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 3px;
-  background: linear-gradient(90deg, #38BDF8, #60A5FA, #818CF8);
 }
 
 .ppt-header-title {
-  font-size: 19px;
+  font-size: 14.5px;
   font-weight: 700;
   letter-spacing: -0.01em;
+  color: var(--ink);
 }
 
 .ppt-header-meta {
-  font-size: 13px;
+  font-family: "IBM Plex Mono", Consolas, monospace;
+  font-size: 12px;
   font-weight: 600;
-  color: #E0F2FE;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  padding: 5px 12px;
+  color: var(--emerald);
+  background: var(--emerald-soft);
+  border: 1px solid var(--emerald-border);
+  padding: 4px 12px;
   border-radius: 999px;
 }
 
-/* Slide Body & Clear Directional Transitions */
+/* Slide Body & Directional Transitions */
 .ppt-body {
+  position: relative;
+  z-index: 2;
   flex: 1;
-  padding: 26px 44px 18px;
+  padding: 24px 44px 18px;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -130,83 +157,32 @@ body,
 }
 
 @keyframes slideInNext {
-  0% {
-    opacity: 0;
-    transform: translateX(110px) scale(0.96);
-  }
-
-  100% {
-    opacity: 1;
-    transform: translateX(0) scale(1);
-  }
+  0% { opacity: 0; transform: translateX(115px) scale(0.96); }
+  100% { opacity: 1; transform: translateX(0) scale(1); }
 }
 
 @keyframes slideInPrev {
-  0% {
-    opacity: 0;
-    transform: translateX(-110px) scale(0.96);
-  }
-
-  100% {
-    opacity: 1;
-    transform: translateX(0) scale(1);
-  }
+  0% { opacity: 0; transform: translateX(-115px) scale(0.96); }
+  100% { opacity: 1; transform: translateX(0) scale(1); }
 }
 
 @keyframes headingReveal {
-  0% {
-    opacity: 0;
-    transform: translateY(-10px);
-  }
-
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  0% { opacity: 0; transform: translateY(-10px); }
+  100% { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes cardPopIn {
-  0% {
-    opacity: 0;
-    transform: translateY(22px) scale(0.97);
-  }
-
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+  0% { opacity: 0; transform: translateY(22px) scale(0.97); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-.anim-1 {
-  animation: cardPopIn 0.48s 0.08s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.anim-2 {
-  animation: cardPopIn 0.48s 0.17s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.anim-3 {
-  animation: cardPopIn 0.48s 0.26s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.anim-4 {
-  animation: cardPopIn 0.48s 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.anim-2 {
-  animation: cardPopIn 0.4s 0.14s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.anim-3 {
-  animation: cardPopIn 0.4s 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.anim-4 {
-  animation: cardPopIn 0.4s 0.30s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
+.anim-1 { animation: cardPopIn 0.48s 0.08s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.anim-2 { animation: cardPopIn 0.48s 0.16s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.anim-3 { animation: cardPopIn 0.48s 0.24s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.anim-4 { animation: cardPopIn 0.48s 0.32s cubic-bezier(0.16, 1, 0.3, 1) both; }
 
 .ppt-slide-heading {
-  border-bottom: 2px solid var(--border);
+  border-bottom: 1px solid var(--border);
   padding-bottom: 10px;
   display: flex;
   justify-content: space-between;
@@ -219,26 +195,27 @@ body,
   content: "";
   position: absolute;
   left: 0;
-  bottom: -2px;
-  width: 140px;
-  height: 3px;
-  background: linear-gradient(90deg, #1E3A8A, #0EA5E9);
+  bottom: -1px;
+  width: 96px;
+  height: 2.5px;
+  background: linear-gradient(90deg, #059669, #4F46E5);
   border-radius: 2px;
 }
 
 .ppt-slide-heading h1 {
   font-size: 27px;
-  font-weight: 800;
-  color: #0F172A;
+  font-weight: 700;
+  color: var(--ink);
   letter-spacing: -0.02em;
 }
 
 .ppt-slide-heading span {
-  font-size: 12.5px;
-  font-weight: 700;
-  color: var(--blue);
-  background: var(--navy-light);
-  border: 1px solid var(--navy-border);
+  font-family: "IBM Plex Mono", Consolas, monospace;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--violet);
+  background: #EEF2FF;
+  border: 1px solid #C7D2FE;
   padding: 4px 11px;
   border-radius: 999px;
 }
@@ -252,19 +229,20 @@ body,
   min-height: 0;
 }
 
-/* Footer inside Slide + Progress Bar */
+/* Footer inside Slide + Animated Progress Bar */
 .ppt-footer {
-  height: 40px;
-  min-height: 40px;
-  background: #F8FAFC;
+  position: relative;
+  z-index: 2;
+  height: 38px;
+  min-height: 38px;
+  background: rgba(255, 255, 255, 0.78);
   border-top: 1px solid var(--border);
   padding: 0 44px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 12px;
-  color: var(--text-muted);
-  position: relative;
+  font-size: 11.5px;
+  color: var(--ink-muted);
 }
 
 .ppt-progress-track {
@@ -272,83 +250,128 @@ body,
   left: 0;
   right: 0;
   bottom: 0;
-  height: 4px;
+  height: 3px;
   background: #E2E8F0;
 }
 
 .ppt-progress-fill {
   height: 100%;
-  background: linear-gradient(90deg, #1E3A8A, #2563EB, #0EA5E9);
-  transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  background: linear-gradient(90deg, #059669, #0D9488, #4F46E5);
+  transition: width 0.38s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Sleek Dark Glass Bottom Navigation Bar */
-.ppt-navbar {
-  height: 54px;
-  min-height: 54px;
-  background: rgba(15, 23, 42, 0.9);
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-  padding: 0 24px;
+/* Minimal Light-Glass Floating Control Pill */
+.ppt-pill-dock {
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 30;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 8px 26px rgba(15, 23, 42, 0.12);
+  border-radius: 999px;
+  padding: 5px 8px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 4px;
 }
 
-.ppt-nav-group {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+.dock-sep {
+  width: 1px;
+  height: 18px;
+  background: var(--border);
+  margin: 0 4px;
 }
 
-.nav-btn {
-  height: 36px;
-  padding: 0 14px;
-  border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(255, 255, 255, 0.08);
-  color: #F8FAFC;
-  font-size: 13.5px;
+.pill-ctrl-btn {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  font-size: 12.5px;
   font-weight: 600;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   cursor: pointer;
   transition: all 0.16s ease;
 }
 
-.nav-btn:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.18);
-  transform: translateY(-1px);
+.pill-ctrl-btn:hover:not(:disabled) {
+  background: #F1F5F9;
 }
 
-.nav-btn.primary {
-  background: linear-gradient(90deg, #2563EB, #0EA5E9);
-  border-color: transparent;
+.pill-ctrl-btn.solid {
+  background: linear-gradient(90deg, #059669, #0D9488);
   color: #FFFFFF;
+  font-weight: 700;
 }
 
-.nav-btn.primary:hover:not(:disabled) {
-  filter: brightness(1.08);
+.pill-ctrl-btn.solid:hover:not(:disabled) {
+  background: linear-gradient(90deg, #059669, #0D9488);
+  color: #FFFFFF;
+  filter: brightness(1.06);
 }
 
-.nav-btn:disabled {
-  opacity: 0.35;
+.pill-ctrl-btn:disabled {
+  opacity: 0.32;
   cursor: not-allowed;
 }
 
-.slide-select {
-  height: 36px;
-  padding: 0 12px;
-  border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  background: #1E293B;
-  color: #F8FAFC;
-  font-size: 13.5px;
-  font-weight: 600;
+.slide-menu-wrap {
+  position: relative;
+}
+
+.slide-menu-popover {
+  position: absolute;
+  bottom: 44px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 340px;
+  max-height: 360px;
+  overflow-y: auto;
+  background: #FFFFFF;
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.16);
+  border-radius: 10px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.slide-menu-item {
+  width: 100%;
+  text-align: left;
+  border: none;
+  background: transparent;
+  border-radius: 7px;
+  padding: 7px 10px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
   cursor: pointer;
 }
 
-/* Modern Elevated Cards & Content Helpers */
+.slide-menu-item:hover {
+  background: #F1F5F9;
+  color: var(--ink);
+}
+
+.slide-menu-item.active {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+  font-weight: 700;
+}
+
+/* Light Glass Cards & Content Helpers */
 .grid-2 {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -364,44 +387,37 @@ body,
 }
 
 .box {
-  background: #FFFFFF;
+  background: var(--bg-card);
   border: 1px solid var(--border);
-  border-top: 3px solid var(--blue);
   border-radius: 10px;
   padding: 20px 24px;
-  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.box.accent-teal {
-  border-top-color: #0D9488;
-}
-
-.box.accent-green {
-  border-top-color: #16A34A;
-}
-
-.box.accent-amber {
-  border-top-color: #D97706;
+.box:hover {
+  border-color: var(--border-strong);
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
 }
 
 .box h2 {
-  font-size: 20px;
+  font-size: 19px;
   font-weight: 700;
-  color: var(--navy);
+  color: var(--emerald);
 }
 
 .box h3 {
-  font-size: 17px;
+  font-size: 16.5px;
   font-weight: 700;
-  color: var(--text-dark);
+  color: var(--ink);
 }
 
 .simple-list {
-  padding-left: 22px;
+  padding-left: 20px;
   display: flex;
   flex-direction: column;
   justify-content: space-evenly;
@@ -410,20 +426,28 @@ body,
 }
 
 .simple-list li {
-  font-size: 16.5px;
+  font-size: 16px;
   line-height: 1.55;
-  color: var(--text-dark);
+  color: var(--ink-secondary);
+}
+
+.simple-list li strong {
+  color: var(--ink);
 }
 
 .note-banner {
-  background: linear-gradient(90deg, #EFF6FF 0%, #F0F9FF 100%);
-  border: 1px solid var(--navy-border);
-  border-left: 4px solid var(--blue);
-  padding: 14px 18px;
+  background: var(--emerald-soft);
+  border: 1px solid var(--emerald-border);
+  border-left: 3.5px solid var(--emerald);
+  padding: 13px 18px;
   border-radius: 8px;
-  font-size: 15.5px;
+  font-size: 15px;
   line-height: 1.5;
-  color: var(--text-dark);
+  color: var(--ink-secondary);
+}
+
+.note-banner strong {
+  color: var(--emerald);
 }
 
 .simple-table {
@@ -431,9 +455,9 @@ body,
   border-collapse: collapse;
   background: #FFFFFF;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 10px;
   overflow: hidden;
-  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
   font-size: 15px;
 }
 
@@ -443,56 +467,77 @@ body,
 }
 
 .simple-table th {
-  background: linear-gradient(90deg, #1E3A8A, #2563EB);
-  color: #FFFFFF;
+  background: #F8FAFC;
+  color: var(--emerald);
+  border-bottom: 1.5px solid var(--border-strong);
   text-align: left;
   padding: 13px 16px;
-  font-weight: 600;
+  font-weight: 700;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 .simple-table td {
   padding: 13px 16px;
   border-bottom: 1px solid var(--border);
-  color: var(--text-dark);
+  color: var(--ink-secondary);
   line-height: 1.45;
+}
+
+.simple-table.compact th,
+.simple-table.compact td {
+  padding: 7px 14px;
+}
+
+.simple-table td strong {
+  color: var(--ink);
 }
 
 .simple-table tr:nth-child(even) td {
   background: #F8FAFC;
 }
 
+.simple-table tr:last-child td {
+  border-bottom: none;
+}
+
 .code-chip {
   font-family: "IBM Plex Mono", Consolas, monospace;
   font-size: 0.88em;
-  background: #EFF6FF;
-  border: 1px solid #DBEAFE;
+  background: #EEF2FF;
+  border: 1px solid #C7D2FE;
   padding: 1px 6px;
   border-radius: 4px;
-  color: #1E3A8A;
+  color: #4338CA;
   font-weight: 600;
 }
 
 .tab-row {
   display: flex;
-  gap: 8px;
+  gap: 6px;
+  background: #F1F5F9;
+  padding: 4px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
 }
 
 .tab-btn {
-  padding: 7px 14px;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-  background: #F8FAFC;
-  color: var(--text-dark);
-  font-size: 13.5px;
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 13px;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.15s ease;
 }
 
 .tab-btn.active {
-  background: linear-gradient(90deg, #1E3A8A, #2563EB);
-  border-color: transparent;
-  color: #FFFFFF;
+  background: #FFFFFF;
+  color: var(--emerald);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
 }
 
 .bit-btn {
@@ -501,22 +546,23 @@ body,
   font-weight: 700;
   padding: 5px 10px;
   border-radius: 6px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-strong);
   background: #FFFFFF;
-  color: var(--text-dark);
+  color: var(--ink);
   cursor: pointer;
   transition: all 0.15s ease;
 }
 
 .bit-btn.active {
-  background: var(--blue);
-  border-color: var(--blue);
+  background: var(--violet);
+  border-color: var(--violet);
   color: #FFFFFF;
 }
 
 .bit-btn.green.active {
-  background: var(--green);
-  border-color: var(--green);
+  background: var(--emerald);
+  border-color: var(--emerald);
+  color: #FFFFFF;
 }
 
 /* Embedded Simulator Cards */
@@ -537,12 +583,11 @@ body,
 }
 
 .md-card {
-  background: #FFFFFF;
+  background: var(--bg-card);
   border: 1px solid var(--border);
-  border-top: 3px solid var(--blue);
   border-radius: 10px;
   padding: 18px 20px;
-  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -553,7 +598,7 @@ body,
 .md-card h3 {
   font-size: 17px;
   font-weight: 700;
-  color: var(--navy);
+  color: var(--emerald);
 }
 
 .md-list {
@@ -568,84 +613,92 @@ body,
 .md-list li {
   font-size: 15px;
   line-height: 1.5;
-  color: var(--text-dark);
+  color: var(--ink-secondary);
+}
+
+.md-list li strong {
+  color: var(--ink);
 }
 
 .md-inline-code {
   font-family: "IBM Plex Mono", Consolas, monospace;
   font-size: 0.88em;
-  background: #EFF6FF;
-  border: 1px solid #DBEAFE;
+  background: #EEF2FF;
+  border: 1px solid #C7D2FE;
   padding: 1px 5px;
   border-radius: 4px;
-  color: #1E3A8A;
+  color: #4338CA;
 }
 
 .callout-box {
-  background: #EFF6FF;
-  border-left: 4px solid var(--blue);
-  padding: 10px 13px;
+  background: var(--emerald-soft);
+  border: 1px solid var(--emerald-border);
+  border-left: 3.5px solid var(--emerald);
+  padding: 10px 14px;
   border-radius: 6px;
-  font-size: 13px;
-  color: var(--text-dark);
+  font-size: 13.5px;
+  color: var(--ink-secondary);
 }
 
 .equation-box {
   background: #F8FAFC;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-strong);
   border-radius: 8px;
-  padding: 9px 12px;
+  padding: 10px 14px;
   text-align: center;
   font-family: "IBM Plex Mono", Consolas, monospace;
   font-size: 13.5px;
   font-weight: 700;
-  color: var(--navy);
+  color: var(--ink);
 }
 
 .notes-stat-label {
   font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: var(--ink-muted);
 }
 
 .pill-src {
+  font-family: "IBM Plex Mono", Consolas, monospace;
   font-size: 11px;
-  font-weight: 700;
-  color: var(--navy);
-  background: var(--navy-light);
-  border: 1px solid var(--navy-border);
-  border-radius: 999px;
-  padding: 3px 10px;
+  font-weight: 600;
+  color: var(--violet);
+  background: #EEF2FF;
+  border: 1px solid #C7D2FE;
+  border-radius: 6px;
+  padding: 3px 9px;
 }
 
 .pill-dst {
+  font-family: "IBM Plex Mono", Consolas, monospace;
   font-size: 11px;
   font-weight: 700;
-  color: var(--green);
-  background: var(--green-bg);
-  border: 1px solid var(--green-border);
-  border-radius: 999px;
-  padding: 3px 10px;
+  color: var(--emerald);
+  background: var(--emerald-soft);
+  border: 1px solid var(--emerald-border);
+  border-radius: 6px;
+  padding: 3px 9px;
 }
 
 .pill-warn {
+  font-family: "IBM Plex Mono", Consolas, monospace;
   font-size: 11px;
   font-weight: 700;
-  color: #B45309;
+  color: var(--amber);
   background: #FEF3C7;
   border: 1px solid #FCD34D;
-  border-radius: 999px;
-  padding: 3px 10px;
+  border-radius: 6px;
+  padding: 3px 9px;
 }
 
 .bar-btn {
   height: 32px;
-  padding: 0 11px;
-  border-radius: 7px;
-  border: 1px solid var(--border);
+  padding: 0 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
   background: #FFFFFF;
-  color: var(--text-dark);
+  color: var(--ink);
   font-size: 12.5px;
   font-weight: 600;
   display: inline-flex;
@@ -655,36 +708,38 @@ body,
 }
 
 .bar-btn.primary {
-  background: linear-gradient(90deg, #1E3A8A, #2563EB);
+  background: linear-gradient(90deg, #059669, #0D9488);
   border-color: transparent;
   color: #FFFFFF;
+  font-weight: 700;
 }
 
 .mono-btn {
   font-family: "IBM Plex Mono", Consolas, monospace;
 }
 
-/* Light-styled buttons inside white cards */
-.md-card .nav-btn,
-.box .nav-btn {
-  background: #F1F5F9;
-  color: #0F172A;
-  border: 1px solid #CBD5E1;
+.nav-btn {
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background: #FFFFFF;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
 }
 
-.md-card .nav-btn:hover:not(:disabled),
-.box .nav-btn:hover:not(:disabled) {
-  background: #E2E8F0;
+.nav-btn:hover {
+  background: #F1F5F9;
 }
 
 @keyframes wireDashFlow {
-  from {
-    stroke-dashoffset: 24;
-  }
-
-  to {
-    stroke-dashoffset: 0;
-  }
+  from { stroke-dashoffset: 24; }
+  to { stroke-dashoffset: 0; }
 }
 
 .wire-flow {
@@ -693,15 +748,8 @@ body,
 }
 
 @media print {
-  .ppt-navbar {
-    display: none;
-  }
-
-  .ppt-stage {
-    padding: 0;
-  }
-
-  .ppt-slide {
-    box-shadow: none;
-  }
+  .ppt-pill-dock,
+  .bg-mesh-canvas { display: none; }
+  .ppt-stage { padding: 0; }
+  .ppt-slide { box-shadow: none; border-radius: 0; }
 }

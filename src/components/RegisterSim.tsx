@@ -4,7 +4,7 @@ import { Pause, Play, RotateCcw, Zap } from "lucide-react";
 const toBin4 = (n: number) => (n & 0xf).toString(2).padStart(4, "0");
 
 export function RegisterSim() {
-  const [dVal, setDVal] = useState(10); // 1010
+  const [dVal, setDVal] = useState(10);
   const [en, setEn] = useState(true);
   const [qVal, setQVal] = useState(0);
   const [clkAnim, setClkAnim] = useState(false);
@@ -51,7 +51,6 @@ export function RegisterSim() {
 
   return (
     <div className="md-columns" style={{ gap: 14 }}>
-      {/* Left: Simple English Explanation + Controls */}
       <div className="md-card" style={{ gap: 10 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
           <h3>What Does a 4-Bit Register Do?</h3>
@@ -65,14 +64,14 @@ export function RegisterSim() {
           </button>
         </div>
 
-        <ul className="md-list" style={{ fontSize: 14 }}>
+        <ul className="md-list" style={{ fontSize: 14.5 }}>
           <li><strong>Memory Box:</strong> A register stores <strong>4 bits</strong> (like <code className="md-inline-code">1010</code>).</li>
           <li><strong>When <code className="md-inline-code">EN = 1</code>:</strong> On a clock tick (<code className="md-inline-code">0 → 1</code>), it saves <code className="md-inline-code">D</code> into <code className="md-inline-code">Q</code>.</li>
           <li><strong>When <code className="md-inline-code">EN = 0</code>:</strong> It ignores the clock and keeps its old number.</li>
           <li><strong>Reset (<code className="md-inline-code">RST</code>):</strong> Clears the register to <code className="md-inline-code">0000</code> right away.</li>
         </ul>
 
-        <div style={{ background: "#FFFFFF", border: "1px solid var(--border)", borderRadius: 8, padding: 11, display: "flex", flexDirection: "column", gap: 9 }}>
+        <div style={{ background: "#F8FAFC", border: "1px solid var(--border)", borderRadius: 8, padding: 12, display: "flex", flexDirection: "column", gap: 10 }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
             <div>
               <div className="notes-stat-label" style={{ marginBottom: 4 }}>INPUT D = {toBin4(dVal)} (DEC {dVal})</div>
@@ -108,7 +107,7 @@ export function RegisterSim() {
             <button className="bar-btn primary mono-btn" style={{ flex: 1, justifyContent: "center" }} onClick={() => { setAutoDemo(false); pulseClk(); }}>
               <Zap size={14} /> Pulse Clock (CLK ↑)
             </button>
-            <button className="bar-btn mono-btn" style={{ borderColor: "#FCA5A5", color: "#B91C1C", background: "#FEE2E2" }} onClick={triggerReset}>
+            <button className="bar-btn mono-btn" style={{ borderColor: "#FCA5A5", color: "#B91C1C", background: "#FEF2F2" }} onClick={triggerReset}>
               <RotateCcw size={14} /> Reset
             </button>
           </div>
@@ -119,7 +118,6 @@ export function RegisterSim() {
         </div>
       </div>
 
-      {/* Right: Animated SVG Register Internal Visualization */}
       <div className="md-card" style={{ justifyContent: "space-between" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
           <h3>Live Animated Register Internals</h3>
@@ -129,120 +127,72 @@ export function RegisterSim() {
         <svg viewBox="0 0 520 320" style={{ width: "100%", flex: 1 }}>
           <defs>
             <marker id="regArr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
-              <path d="M0,1 L7,4 L0,7 Z" fill="#1D4ED8" />
+              <path d="M0,1 L7,4 L0,7 Z" fill="#4F46E5" />
             </marker>
             <marker id="regArrGreen" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
-              <path d="M0,1 L7,4 L0,7 Z" fill="#15803D" />
+              <path d="M0,1 L7,4 L0,7 Z" fill="#059669" />
             </marker>
           </defs>
 
-          {/* D input wire */}
-          <line
-            x1="30"
-            y1="86"
-            x2="178"
-            y2="86"
-            stroke={en ? "#1D4ED8" : "#94A3B8"}
-            strokeWidth="3"
-            className={en ? "wire-flow" : ""}
-            markerEnd="url(#regArr)"
-          />
-          <rect x="20" y="54" width="96" height="24" rx="5" fill="#E0F2FE" stroke="#7DD3FC" />
-          <text x="68" y="70" textAnchor="middle" fontFamily="IBM Plex Mono" fontSize="11.5" fontWeight="700" fill="#0369A1">
+          <line x1="30" y1="86" x2="178" y2="86" stroke={en ? "#4F46E5" : "#94A3B8"} strokeWidth="3" className={en ? "wire-flow" : ""} markerEnd="url(#regArr)" />
+          <rect x="20" y="54" width="96" height="24" rx="5" fill="#EEF2FF" stroke="#818CF8" />
+          <text x="68" y="70" textAnchor="middle" fontFamily="IBM Plex Mono" fontSize="11.5" fontWeight="700" fill="#3730A3">
             D = {toBin4(dVal)}
           </text>
 
-          {/* EN input wire */}
-          <line
-            x1="30"
-            y1="146"
-            x2="178"
-            y2="146"
-            stroke={en ? "#15803D" : "#B45309"}
-            strokeWidth="2.5"
-            className={en ? "wire-flow" : ""}
-          />
-          <rect x="20" y="128" width="96" height="24" rx="5" fill={en ? "#DCFCE7" : "#FEF3C7"} stroke={en ? "#86EFAC" : "#FCD34D"} />
-          <text x="68" y="144" textAnchor="middle" fontFamily="IBM Plex Mono" fontSize="11" fontWeight="700" fill={en ? "#15803D" : "#B45309"}>
+          <line x1="30" y1="146" x2="178" y2="146" stroke={en ? "#059669" : "#D97706"} strokeWidth="2.5" className={en ? "wire-flow" : ""} />
+          <rect x="20" y="128" width="96" height="24" rx="5" fill={en ? "#ECFDF5" : "#FEF3C7"} stroke={en ? "#6EE7B7" : "#FCD34D"} />
+          <text x="68" y="144" textAnchor="middle" fontFamily="IBM Plex Mono" fontSize="11" fontWeight="700" fill={en ? "#065F46" : "#92400E"}>
             EN = {en ? "1" : "0"}
           </text>
 
-          {/* CLK input wire + waveform */}
-          <line
-            x1="30"
-            y1="206"
-            x2="178"
-            y2="206"
-            stroke={clkAnim ? "#1D4ED8" : "#64748B"}
-            strokeWidth={clkAnim ? "3.5" : "2"}
-          />
-          <rect x="20" y="188" width="96" height="24" rx="5" fill={clkAnim ? "#EFF6FF" : "#F1F5F9"} stroke={clkAnim ? "#1D4ED8" : "#CBD5E1"} />
-          <text x="68" y="204" textAnchor="middle" fontFamily="IBM Plex Mono" fontSize="11" fontWeight="700" fill={clkAnim ? "#1D4ED8" : "#475569"}>
+          <line x1="30" y1="206" x2="178" y2="206" stroke={clkAnim ? "#059669" : "#94A3B8"} strokeWidth={clkAnim ? "3.5" : "2"} />
+          <rect x="20" y="188" width="96" height="24" rx="5" fill={clkAnim ? "#ECFDF5" : "#F8FAFC"} stroke={clkAnim ? "#059669" : "#CBD5E1"} />
+          <text x="68" y="204" textAnchor="middle" fontFamily="IBM Plex Mono" fontSize="11" fontWeight="700" fill={clkAnim ? "#065F46" : "#475569"}>
             {clkAnim ? "CLK: 0→1 ↑" : "CLK: IDLE"}
           </text>
 
-          {/* RST wire */}
-          <line
-            x1="30"
-            y1="262"
-            x2="178"
-            y2="262"
-            stroke={rstAnim ? "#B91C1C" : "#CBD5E1"}
-            strokeWidth={rstAnim ? "3.5" : "2"}
-          />
-          <rect x="20" y="244" width="96" height="24" rx="5" fill={rstAnim ? "#FEE2E2" : "#F1F5F9"} stroke={rstAnim ? "#FCA5A5" : "#CBD5E1"} />
+          <line x1="30" y1="262" x2="178" y2="262" stroke={rstAnim ? "#DC2626" : "#CBD5E1"} strokeWidth={rstAnim ? "3.5" : "2"} />
+          <rect x="20" y="244" width="96" height="24" rx="5" fill={rstAnim ? "#FEF2F2" : "#F8FAFC"} stroke={rstAnim ? "#FCA5A5" : "#CBD5E1"} />
           <text x="68" y="260" textAnchor="middle" fontFamily="IBM Plex Mono" fontSize="11" fontWeight="700" fill={rstAnim ? "#B91C1C" : "#64748B"}>
             RST = {rstAnim ? "1" : "0"}
           </text>
 
-          {/* Register Core Box */}
           <rect
             x="184"
             y="42"
             width="174"
             height="240"
             rx="12"
-            fill={rstAnim ? "#FEE2E2" : clkAnim && en ? "#DCFCE7" : "#FFFFFF"}
-            stroke={clkAnim ? "#1D4ED8" : "#1E293B"}
-            strokeWidth={clkAnim ? "3" : "2"}
+            fill={rstAnim ? "#FEF2F2" : clkAnim && en ? "#ECFDF5" : "#FFFFFF"}
+            stroke={clkAnim ? "#059669" : "#0F172A"}
+            strokeWidth={clkAnim ? "3" : "1.8"}
             style={{ transition: "all 0.2s ease" }}
           />
-          <text x="271" y="70" textAnchor="middle" fontFamily="IBM Plex Mono" fontSize="12" fontWeight="700" fill="#1D4ED8">
+          <text x="271" y="70" textAnchor="middle" fontFamily="IBM Plex Mono" fontSize="12" fontWeight="700" fill="#4F46E5">
             REG_4BIT (4x D-FF)
           </text>
 
-          {/* Clock triangle */}
-          <polygon points="184,197 199,206 184,215" fill="none" stroke="#1E293B" strokeWidth="1.8" />
+          <polygon points="184,197 199,206 184,215" fill="none" stroke="#0F172A" strokeWidth="1.8" />
 
-          {/* Stored bits inside */}
           <rect x="206" y="102" width="130" height="84" rx="8" fill="#F8FAFC" stroke="#CBD5E1" />
           <text x="271" y="124" textAnchor="middle" fontFamily="IBM Plex Mono" fontSize="10" fontWeight="600" fill="#64748B">
             STORED STATE
           </text>
-          <text x="271" y="164" textAnchor="middle" fontFamily="IBM Plex Mono" fontSize="28" fontWeight="700" fill="#1E293B">
+          <text x="271" y="164" textAnchor="middle" fontFamily="IBM Plex Mono" fontSize="28" fontWeight="700" fill="#0F172A">
             {toBin4(qVal)}
           </text>
 
-          <text x="271" y="216" textAnchor="middle" fontFamily="IBM Plex Mono" fontSize="10.5" fill="#475569">
+          <text x="271" y="216" textAnchor="middle" fontFamily="IBM Plex Mono" fontSize="10.5" fill="#334155">
             {en ? "Captures D on CLK ↑" : "Feedback holds Q"}
           </text>
           <text x="271" y="256" textAnchor="middle" fontFamily="IBM Plex Mono" fontSize="10" fill="#64748B">
             Hex: {qVal.toString(16).toUpperCase()} • Dec: {qVal}
           </text>
 
-          {/* Output Q wire */}
-          <line
-            x1="358"
-            y1="144"
-            x2="486"
-            y2="144"
-            stroke="#15803D"
-            strokeWidth="3"
-            className="wire-flow"
-            markerEnd="url(#regArrGreen)"
-          />
-          <rect x="386" y="104" width="114" height="30" rx="6" fill="#DCFCE7" stroke="#86EFAC" />
-          <text x="443" y="124" textAnchor="middle" fontFamily="IBM Plex Mono" fontSize="12" fontWeight="700" fill="#15803D">
+          <line x1="358" y1="144" x2="486" y2="144" stroke="#059669" strokeWidth="3" className="wire-flow" markerEnd="url(#regArrGreen)" />
+          <rect x="386" y="104" width="114" height="30" rx="6" fill="#ECFDF5" stroke="#6EE7B7" />
+          <text x="443" y="124" textAnchor="middle" fontFamily="IBM Plex Mono" fontSize="12" fontWeight="700" fill="#065F46">
             Q = {toBin4(qVal)}
           </text>
         </svg>

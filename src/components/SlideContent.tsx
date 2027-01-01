@@ -9,25 +9,25 @@ import { AluPipelineSim } from "./AluPipelineSim";
 export function SlideBodyContent({ slideIndex }: { slideIndex: number }) {
   const [diagramTab, setDiagramTab] = useState<"5part" | "core">("5part");
 
-  // Slide 01: Title Slide (layout/content kept identical as requested)
+  // Slide 01: Title Slide
   if (slideIndex === 0) {
     return (
       <div style={{ display: "grid", gridTemplateColumns: "1.15fr 0.85fr", gap: 28, alignItems: "center", flex: 1 }}>
         <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-          <div style={{ fontSize: 14, fontWeight: 700, color: "var(--navy)", textTransform: "uppercase", letterSpacing: "0.06em" }}>
+          <div style={{ fontSize: 13.5, fontWeight: 700, color: "var(--emerald)", textTransform: "uppercase", letterSpacing: "0.06em" }}>
             Computer Organization &amp; Architecture (COA) • Topic #4
           </div>
-          <h1 style={{ fontSize: 40, fontWeight: 800, lineHeight: 1.12, color: "var(--text-dark)" }}>
+          <h1 style={{ fontSize: 40, fontWeight: 800, lineHeight: 1.12, color: "var(--ink)" }}>
             4-Bit Register Transfer, Common Bus &amp; ALU System
           </h1>
-          <p style={{ fontSize: 16.5, lineHeight: 1.5, color: "var(--text-muted)" }}>
+          <p style={{ fontSize: 16.5, lineHeight: 1.5, color: "var(--ink-secondary)" }}>
             Design, CircuitVerse Simulation, and Verilog HDL Implementation of a Shared Common Bus Architecture
           </p>
 
-          <div className="box" style={{ background: "#FFFFFF", border: "1.5px solid var(--navy)", padding: "14px 16px", gap: 8 }}>
+          <div className="box" style={{ padding: "14px 16px", gap: 8 }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <h2 style={{ fontSize: 16 }}>Learning Group: LG-1</h2>
-              <span style={{ fontSize: 13, fontWeight: 600, color: "var(--text-muted)" }}>5 Members</span>
+              <h2 style={{ fontSize: 15.5 }}>Learning Group: LG-1</h2>
+              <span style={{ fontSize: 12.5, fontWeight: 600, color: "var(--ink-muted)" }}>5 Members</span>
             </div>
             <table className="simple-table" style={{ fontSize: 13.5 }}>
               <thead>
@@ -50,8 +50,8 @@ export function SlideBodyContent({ slideIndex }: { slideIndex: number }) {
           </div>
         </div>
 
-        <div className="box" style={{ height: "100%", justifyContent: "center", background: "#FFFFFF" }}>
-          <h3 style={{ textAlign: "center", color: "var(--navy)" }}>Common Bus Block Overview</h3>
+        <div className="box" style={{ height: "100%", justifyContent: "center" }}>
+          <h3 style={{ textAlign: "center" }}>Common Bus Block Overview</h3>
           <HeroSchematicSvg />
         </div>
       </div>
@@ -74,14 +74,14 @@ export function SlideBodyContent({ slideIndex }: { slideIndex: number }) {
           </div>
         </div>
 
-        <div className="box accent-teal anim-2" style={{ justifyContent: "space-between" }}>
+        <div className="box anim-2" style={{ justifyContent: "space-between" }}>
           <h2 style={{ textAlign: "center" }}>Direct Wires vs. Shared Common Bus</h2>
           <svg viewBox="0 0 500 320" style={{ width: "100%", flex: 1 }}>
             <rect x="14" y="14" width="218" height="292" rx="8" fill="#FEF2F2" stroke="#FCA5A5" />
             <text x="123" y="38" textAnchor="middle" fontFamily="Inter" fontSize="13" fontWeight="700" fill="#B91C1C">
               WITHOUT COMMON BUS
             </text>
-            <text x="123" y="55" textAnchor="middle" fontFamily="Inter" fontSize="11.5" fill="#B91C1C">
+            <text x="123" y="55" textAnchor="middle" fontFamily="Inter" fontSize="11.5" fill="#DC2626">
               12 Separate Paths (Too Messy!)
             </text>
             {[
@@ -103,33 +103,33 @@ export function SlideBodyContent({ slideIndex }: { slideIndex: number }) {
               [158, 222, "R3"],
             ].map(([rx, ry, lbl]) => (
               <g key={String(lbl)}>
-                <rect x={Number(rx)} y={Number(ry)} width="48" height="36" rx="6" fill="#FFFFFF" stroke="#B91C1C" strokeWidth="1.8" />
-                <text x={Number(rx) + 24} y={Number(ry) + 23} textAnchor="middle" fontFamily="IBM Plex Mono" fontSize="13" fontWeight="700" fill="#B91C1C">
+                <rect x={Number(rx)} y={Number(ry)} width="48" height="36" rx="6" fill="#FFFFFF" stroke="#DC2626" strokeWidth="1.8" />
+                <text x={Number(rx) + 24} y={Number(ry) + 23} textAnchor="middle" fontFamily="IBM Plex Mono" fontSize="13" fontWeight="700" fill="#991B1B">
                   {lbl}
                 </text>
               </g>
             ))}
 
-            <rect x="256" y="14" width="230" height="292" rx="8" fill="#F0FDF4" stroke="#86EFAC" />
-            <text x="371" y="38" textAnchor="middle" fontFamily="Inter" fontSize="13" fontWeight="700" fill="#15803D">
+            <rect x="256" y="14" width="230" height="292" rx="8" fill="#ECFDF5" stroke="#6EE7B7" />
+            <text x="371" y="38" textAnchor="middle" fontFamily="Inter" fontSize="13" fontWeight="700" fill="#065F46">
               WITH COMMON BUS
             </text>
-            <text x="371" y="55" textAnchor="middle" fontFamily="Inter" fontSize="11.5" fill="#15803D">
+            <text x="371" y="55" textAnchor="middle" fontFamily="Inter" fontSize="11.5" fill="#047857">
               Only 1 Shared Bus (Clean!)
             </text>
             {["R0", "R1", "R2", "R3"].map((lbl, idx) => {
               const bx = 274 + idx * 50;
               return (
                 <g key={lbl}>
-                  <rect x={bx} y="92" width="40" height="34" rx="5" fill="#FFFFFF" stroke="#15803D" strokeWidth="1.8" />
-                  <text x={bx + 20} y="114" textAnchor="middle" fontFamily="IBM Plex Mono" fontSize="12" fontWeight="700" fill="#15803D">
+                  <rect x={bx} y="92" width="40" height="34" rx="5" fill="#FFFFFF" stroke="#059669" strokeWidth="1.8" />
+                  <text x={bx + 20} y="114" textAnchor="middle" fontFamily="IBM Plex Mono" fontSize="12" fontWeight="700" fill="#065F46">
                     {lbl}
                   </text>
-                  <line x1={bx + 20} y1="126" x2={bx + 20} y2="220" stroke="#1E3A8A" strokeWidth="2.4" className="wire-flow" />
+                  <line x1={bx + 20} y1="126" x2={bx + 20} y2="220" stroke="#4F46E5" strokeWidth="2.4" className="wire-flow" />
                 </g>
               );
             })}
-            <rect x="272" y="220" width="198" height="36" rx="6" fill="#1E3A8A" />
+            <rect x="272" y="220" width="198" height="36" rx="6" fill="#059669" stroke="#047857" strokeWidth="1.6" />
             <text x="371" y="243" textAnchor="middle" fontFamily="IBM Plex Mono" fontSize="12" fontWeight="700" fill="#FFFFFF">
               1 SHARED COMMON BUS
             </text>
@@ -275,7 +275,7 @@ export function SlideBodyContent({ slideIndex }: { slideIndex: number }) {
           </span>
         </div>
 
-        <div className="box anim-1" style={{ flex: 1, alignItems: "center", justifyContent: "center", padding: 12, overflow: "hidden" }}>
+        <div className="box anim-1" style={{ flex: 1, alignItems: "center", justifyContent: "center", background: "#FFFFFF", padding: 12, overflow: "hidden" }}>
           <img
             src={diagramTab === "5part" ? "/circuit-5part.png" : "/circuit-core.png"}
             alt="Complete CircuitVerse Circuit Diagram"
@@ -290,9 +290,9 @@ export function SlideBodyContent({ slideIndex }: { slideIndex: number }) {
   if (slideIndex === 10) {
     return (
       <div className="grid-2">
-        <div style={{ display: "flex", flexDirection: "column", gap: 14, height: "100%" }} className="anim-1">
-          <div style={{ flex: 1, display: "flex" }}>
-            <table className="simple-table fill-table" style={{ fontSize: 14.5 }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 10, height: "100%", minHeight: 0 }} className="anim-1">
+          <div style={{ flex: 1, display: "flex", minHeight: 0 }}>
+            <table className="simple-table fill-table compact" style={{ fontSize: 13.5 }}>
             <thead>
               <tr>
                 <th>bus_sel</th>
@@ -310,8 +310,8 @@ export function SlideBodyContent({ slideIndex }: { slideIndex: number }) {
             </table>
           </div>
 
-          <div style={{ flex: 1.15, display: "flex" }}>
-            <table className="simple-table fill-table" style={{ fontSize: 14.5 }}>
+          <div style={{ flex: 1.15, display: "flex", minHeight: 0 }}>
+            <table className="simple-table fill-table compact" style={{ fontSize: 13.5 }}>
             <thead>
               <tr>
                 <th>write</th>
@@ -331,15 +331,15 @@ export function SlideBodyContent({ slideIndex }: { slideIndex: number }) {
           </div>
         </div>
 
-        <div className="box accent-teal anim-2">
+        <div className="box accent-teal anim-2" style={{ padding: "16px 22px", gap: 10 }}>
           <h2>4 Easy Steps to Run Any Operation</h2>
-          <ol className="simple-list" style={{ fontSize: 16.5 }}>
+          <ol className="simple-list" style={{ fontSize: 15, gap: 8 }}>
             <li><strong>Pick What to Send:</strong> Choose <code className="code-chip">bus_sel</code> (external input, register copy, or ALU answer).</li>
             <li><strong>Check the Bus:</strong> Look at <code className="code-chip">common_bus</code> and <code className="code-chip">BUS (HEX)</code> to confirm the number.</li>
             <li><strong>Pick Where to Save:</strong> Set <code className="code-chip">dst</code> (<code className="code-chip">00–11</code>) and turn <code className="code-chip">write = 1</code>.</li>
             <li><strong>Pulse Clock:</strong> Click <code className="code-chip">clk</code> (<code className="code-chip">0 → 1</code>) — the target register saves the number!</li>
           </ol>
-          <div className="note-banner">
+          <div className="note-banner" style={{ padding: "10px 14px", fontSize: 14 }}>
             In Verilog, the bus uses <code className="code-chip">always @(*)</code> (instant), and register saving uses <code className="code-chip">always @(posedge clk)</code>.
           </div>
         </div>
@@ -452,12 +452,12 @@ export function SlideBodyContent({ slideIndex }: { slideIndex: number }) {
         </div>
       </div>
 
-      <div className="box anim-3" style={{ flex: 0.75, background: "linear-gradient(135deg, #EFF6FF 0%, #F0F9FF 100%)", borderColor: "var(--navy-border)", alignItems: "center", justifyContent: "center", textAlign: "center" }}>
-        <h2 style={{ fontSize: 32, color: "var(--navy)" }}>Thank You!</h2>
-        <p style={{ fontSize: 17, color: "var(--text-dark)", fontWeight: 600 }}>
+      <div className="box anim-3" style={{ flex: 0.75, background: "linear-gradient(135deg, #ECFDF5 0%, #EEF2FF 100%)", borderColor: "#A7F3D0", alignItems: "center", justifyContent: "center", textAlign: "center" }}>
+        <h2 style={{ fontSize: 32, color: "var(--emerald)" }}>Thank You!</h2>
+        <p style={{ fontSize: 17, color: "var(--ink)", fontWeight: 600 }}>
           We are ready for live CircuitVerse demonstration and questions.
         </p>
-        <p style={{ fontSize: 14, color: "var(--text-muted)" }}>
+        <p style={{ fontSize: 14, color: "var(--ink-secondary)" }}>
           LG-1 • LOKESH (252U1R1217) • SHISHIRA (252U1R1218) • CHATHWIK SRI SAI (252U1R1219) • MANIKANTA (252U1R1220) • ANILKUMAR (252U1R1221)
         </p>
       </div>

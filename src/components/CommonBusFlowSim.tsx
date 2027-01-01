@@ -41,7 +41,6 @@ export function CommonBusFlowSim() {
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 14, flex: 1 }}>
-      {/* Top Simple Explanation + Controls */}
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12 }}>
         <div className="tab-row">
           {STEPS.map((s, idx) => (
@@ -58,25 +57,27 @@ export function CommonBusFlowSim() {
           ))}
         </div>
 
+        <span style={{ fontSize: 13.5, color: "var(--ink-secondary)" }}>
+          Watch how <strong>R0</strong> sends <code className="code-chip">0101</code> onto the shared bus and <strong>R2</strong> saves it on <code className="code-chip">CLK ↑</code>.
+        </span>
+
         <button className="nav-btn" onClick={() => setAutoPlay((a) => !a)}>
           {autoPlay ? <Pause size={14} /> : <Play size={14} />}
           {autoPlay ? "Pause Auto-Demo" : "Auto-Play Animation"}
         </button>
       </div>
 
-      {/* Animated SVG Bus Diagram */}
-      <div className="box" style={{ background: "#FFFFFF", flex: 1, justifyContent: "center", padding: 14 }}>
+      <div className="box" style={{ flex: 1, justifyContent: "center", padding: 14 }}>
         <svg viewBox="0 0 1100 295" style={{ width: "100%", flex: 1 }}>
           <defs>
             <marker id="busFlowArr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
-              <path d="M0,1 L7,4 L0,7 Z" fill="#1E3A8A" />
+              <path d="M0,1 L7,4 L0,7 Z" fill="#4F46E5" />
             </marker>
             <marker id="busFlowGreen" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
-              <path d="M0,1 L7,4 L0,7 Z" fill="#15803D" />
+              <path d="M0,1 L7,4 L0,7 Z" fill="#059669" />
             </marker>
           </defs>
 
-          {/* 4 Registers */}
           {cur.r.map((val, i) => {
             const x = 40 + i * 260;
             const isSrc = i === 0 && cur.activeStage >= 0;
@@ -89,38 +90,36 @@ export function CommonBusFlowSim() {
                   width="190"
                   height="78"
                   rx="8"
-                  fill={isDst ? "#DCFCE7" : isSrc ? "#EFF6FF" : "#F8FAFC"}
-                  stroke={isDst ? "#15803D" : isSrc ? "#1E3A8A" : "#CBD5E1"}
-                  strokeWidth={isDst || isSrc ? "2.5" : "1.5"}
+                  fill={isDst ? "#ECFDF5" : isSrc ? "#EEF2FF" : "#F8FAFC"}
+                  stroke={isDst ? "#059669" : isSrc ? "#4F46E5" : "#CBD5E1"}
+                  strokeWidth={isDst || isSrc ? "2.2" : "1.4"}
                   style={{ transition: "all 0.35s ease" }}
                 />
-                <text x={x + 95} y="50" textAnchor="middle" fontFamily="Inter" fontSize="14" fontWeight="700" fill={isDst ? "#15803D" : isSrc ? "#1E3A8A" : "#475569"}>
+                <text x={x + 95} y="50" textAnchor="middle" fontFamily="Inter" fontSize="14" fontWeight="700" fill={isDst ? "#065F46" : isSrc ? "#3730A3" : "#475569"}>
                   Register R{i} {isSrc ? "(SOURCE)" : isDst ? "(SAVED!)" : ""}
                 </text>
                 <text x={x + 95} y="82" textAnchor="middle" fontFamily="IBM Plex Mono" fontSize="22" fontWeight="700" fill="#0F172A">
                   {val}
                 </text>
 
-                {/* Out to Bus */}
                 <line
                   x1={x + 65}
                   y1="102"
                   x2={x + 65}
                   y2="188"
-                  stroke={i === 0 && cur.activeStage >= 0 ? "#1E3A8A" : "#CBD5E1"}
-                  strokeWidth={i === 0 && cur.activeStage >= 0 ? "3" : "1.5"}
+                  stroke={i === 0 && cur.activeStage >= 0 ? "#4F46E5" : "#CBD5E1"}
+                  strokeWidth={i === 0 && cur.activeStage >= 0 ? "2.8" : "1.5"}
                   className={i === 0 && cur.activeStage >= 0 ? "wire-flow" : ""}
                   markerEnd={i === 0 ? "url(#busFlowArr)" : undefined}
                 />
 
-                {/* In from Bus */}
                 <line
                   x1={x + 125}
                   y1="194"
                   x2={x + 125}
                   y2="108"
-                  stroke={i === 2 && cur.activeStage === 2 ? "#15803D" : "#CBD5E1"}
-                  strokeWidth={i === 2 && cur.activeStage === 2 ? "3.2" : "1.5"}
+                  stroke={i === 2 && cur.activeStage === 2 ? "#059669" : "#CBD5E1"}
+                  strokeWidth={i === 2 && cur.activeStage === 2 ? "3" : "1.5"}
                   className={i === 2 && cur.activeStage === 2 ? "wire-flow" : ""}
                   markerEnd={i === 2 && cur.activeStage === 2 ? "url(#busFlowGreen)" : undefined}
                 />
@@ -128,37 +127,33 @@ export function CommonBusFlowSim() {
             );
           })}
 
-          {/* Shared Common Bus Highway */}
           <rect
             x="35"
             y="194"
             width="980"
             height="48"
             rx="8"
-            fill={cur.activeStage >= 1 ? "#EFF6FF" : "#F1F5F9"}
-            stroke="#1E3A8A"
-            strokeWidth="2.5"
+            fill={cur.activeStage >= 1 ? "#EEF2FF" : "#F8FAFC"}
+            stroke="#4F46E5"
+            strokeWidth="1.8"
           />
           <line
             x1="48"
             y1="218"
             x2="1002"
             y2="218"
-            stroke="#1E3A8A"
-            strokeWidth="3"
+            stroke="#4F46E5"
+            strokeWidth="2.5"
             className={cur.activeStage >= 1 ? "wire-flow" : ""}
           />
-          <rect x="370" y="202" width="310" height="32" rx="6" fill="#1E3A8A" />
+          {cur.activeStage >= 1 && (
+            <circle cx={cur.activeStage === 1 ? 360 : 685} cy="218" r="9" fill="#059669" style={{ transition: "cx 0.6s ease" }} />
+          )}
+          <rect x="370" y="202" width="310" height="32" rx="6" fill="#059669" />
           <text x="525" y="223" textAnchor="middle" fontFamily="IBM Plex Mono" fontSize="14" fontWeight="700" fill="#FFFFFF">
             COMMON BUS = {cur.busVal} (R0 → Bus → R2)
           </text>
 
-          {/* Animated traveling data packet */}
-          {cur.activeStage >= 1 && (
-            <circle cx={cur.activeStage === 1 ? 360 : 685} cy="218" r="9" fill="#15803D" style={{ transition: "cx 0.6s ease" }} />
-          )}
-
-          {/* Control Strip at bottom */}
           <text x="525" y="274" textAnchor="middle" fontFamily="Inter" fontSize="15" fontWeight="700" fill="#0F172A">
             {cur.title} — {cur.desc}
           </text>
