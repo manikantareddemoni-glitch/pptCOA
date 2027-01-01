@@ -79,16 +79,6 @@ export function App() {
           }}
         >
           <div className="ppt-slide" style={{ transform: `scale(${scale})` }}>
-            {/* Minimal Executive Header */}
-            <header className="ppt-header">
-              <div className="ppt-header-title">
-                COA Topic #4 — 4-Bit Register Transfer, Common Bus &amp; ALU System
-              </div>
-              <div className="ppt-header-meta">
-                LG-1 &nbsp;|&nbsp; {String(slide.id).padStart(2, "0")} / {total}
-              </div>
-            </header>
-
             {/* Slide Content with Directional Transition */}
             <main key={slide.id} className={`ppt-body ${navDir === "next" ? "dir-next" : "dir-prev"}`}>
               {slideIdx > 0 && (
