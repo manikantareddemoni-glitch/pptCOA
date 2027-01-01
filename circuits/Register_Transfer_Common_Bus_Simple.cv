@@ -1,0 +1,2664 @@
+{
+  "name": "Register_Transfer_Common_Bus_Simple",
+  "timePeriod": 500,
+  "clockEnabled": true,
+  "projectId": 1,
+  "focussedCircuit": "10000000001",
+  "orderedTabs": [
+    "10000000001",
+    "10000000002"
+  ],
+  "scopes": [
+    {
+      "layout": {
+        "width": 100,
+        "height": 80,
+        "title_x": 50,
+        "title_y": 13,
+        "titleEnabled": true
+      },
+      "verilogMetadata": {
+        "isVerilogCircuit": false,
+        "isMainCircuit": false,
+        "code": "// Project: 4-Bit Register Transfer and Common Bus System\n// CircuitVerse Verilog source\n// Four 4-bit registers share one 4-bit bus.\n// MODE=0: select one register as the bus source.\n// MODE=1: put external_data on the bus for loading a register.\n// WRITE=1: load the selected destination register on the rising clock edge.\n\nmodule register_transfer_common_bus (\n    input wire clk,\n    input wire [3:0] external_data,\n    input wire [1:0] src,\n    input wire [1:0] dst,\n    input wire mode,\n    input wire write,\n    output reg [3:0] R0,\n    output reg [3:0] R1,\n    output reg [3:0] R2,\n    output reg [3:0] R3,\n    output reg [3:0] common_bus\n);\n\n    // Source selection: choose one register to drive the common bus.\n    always @(*) begin\n        case (src)\n            2'b00: common_bus = R0;\n            2'b01: common_bus = R1;\n            2'b10: common_bus = R2;\n            2'b11: common_bus = R3;\n            default: common_bus = 4'b0000;\n        endcase\n\n        // MODE=1 selects external input instead of register data.\n        if (mode)\n            common_bus = external_data;\n    end\n\n    // Destination selection: only the selected register is loaded.\n    always @(posedge clk) begin\n        if (write) begin\n            case (dst)\n                2'b00: R0 <= common_bus;\n                2'b01: R1 <= common_bus;\n                2'b10: R2 <= common_bus;\n                2'b11: R3 <= common_bus;\n            endcase\n        end\n    end\n\nendmodule\n",
+        "subCircuitScopeIds": []
+      },
+      "allNodes": [
+        {
+          "x": 40,
+          "y": 0,
+          "type": 1,
+          "bitWidth": 4,
+          "label": "",
+          "connections": [
+            4
+          ]
+        },
+        {
+          "x": 10,
+          "y": 0,
+          "type": 1,
+          "bitWidth": 1,
+          "label": "",
+          "connections": [
+            11
+          ]
+        },
+        {
+          "x": 10,
+          "y": 0,
+          "type": 1,
+          "bitWidth": 1,
+          "label": "",
+          "connections": [
+            12
+          ]
+        },
+        {
+          "x": -20,
+          "y": 10,
+          "type": 0,
+          "bitWidth": 1,
+          "label": "Clock",
+          "connections": [
+            13
+          ]
+        },
+        {
+          "x": -20,
+          "y": -10,
+          "type": 0,
+          "bitWidth": 4,
+          "label": "D",
+          "connections": [
+            0
+          ]
+        },
+        {
+          "x": 20,
+          "y": -10,
+          "type": 1,
+          "bitWidth": 4,
+          "label": "Q",
+          "connections": [
+            10
+          ]
+        },
+        {
+          "x": 20,
+          "y": 10,
+          "type": 1,
+          "bitWidth": 4,
+          "label": "Q Inverse",
+          "connections": []
+        },
+        {
+          "x": 10,
+          "y": 20,
+          "type": 0,
+          "bitWidth": 1,
+          "label": "Asynchronous Reset",
+          "connections": []
+        },
+        {
+          "x": 0,
+          "y": 20,
+          "type": 0,
+          "bitWidth": 4,
+          "label": "Preset",
+          "connections": []
+        },
+        {
+          "x": -10,
+          "y": 20,
+          "type": 0,
+          "bitWidth": 1,
+          "label": "Enable",
+          "connections": [
+            11
+          ]
+        },
+        {
+          "x": 40,
+          "y": 0,
+          "type": 0,
+          "bitWidth": 4,
+          "label": "",
+          "connections": [
+            5
+          ]
+        },
+        {
+          "x": 270,
+          "y": 210,
+          "type": 2,
+          "bitWidth": 1,
+          "label": "",
+          "connections": [
+            1,
+            9
+          ]
+        },
+        {
+          "x": 230,
+          "y": 260,
+          "type": 2,
+          "bitWidth": 1,
+          "label": "",
+          "connections": [
+            2,
+            13
+          ]
+        },
+        {
+          "x": 230,
+          "y": 160,
+          "type": 2,
+          "bitWidth": 1,
+          "label": "",
+          "connections": [
+            12,
+            3
+          ]
+        }
+      ],
+      "id": "10000000002",
+      "name": "REG_4BIT",
+      "restrictedCircuitElementsUsed": [],
+      "nodes": [
+        11,
+        12,
+        13
+      ],
+      "Input": [
+        {
+          "x": 160,
+          "y": 140,
+          "objectType": "Input",
+          "label": "D",
+          "direction": "RIGHT",
+          "labelDirection": "LEFT",
+          "propagationDelay": 0,
+          "customData": {
+            "nodes": {
+              "output1": 0
+            },
+            "values": {
+              "state": 0
+            },
+            "constructorParamaters": [
+              "RIGHT",
+              4,
+              {
+                "x": 0,
+                "y": 20,
+                "id": "lp_10000000002_1"
+              }
+            ]
+          }
+        },
+        {
+          "x": 160,
+          "y": 210,
+          "objectType": "Input",
+          "label": "EN",
+          "direction": "RIGHT",
+          "labelDirection": "LEFT",
+          "propagationDelay": 0,
+          "customData": {
+            "nodes": {
+              "output1": 1
+            },
+            "values": {
+              "state": 0
+            },
+            "constructorParamaters": [
+              "RIGHT",
+              1,
+              {
+                "x": 0,
+                "y": 40,
+                "id": "lp_10000000002_2"
+              }
+            ]
+          }
+        },
+        {
+          "x": 160,
+          "y": 260,
+          "objectType": "Input",
+          "label": "CLK",
+          "direction": "RIGHT",
+          "labelDirection": "LEFT",
+          "propagationDelay": 0,
+          "customData": {
+            "nodes": {
+              "output1": 2
+            },
+            "values": {
+              "state": 0
+            },
+            "constructorParamaters": [
+              "RIGHT",
+              1,
+              {
+                "x": 0,
+                "y": 60,
+                "id": "lp_10000000002_3"
+              }
+            ]
+          }
+        }
+      ],
+      "Output": [
+        {
+          "x": 400,
+          "y": 140,
+          "objectType": "Output",
+          "label": "Q",
+          "direction": "LEFT",
+          "labelDirection": "RIGHT",
+          "propagationDelay": 0,
+          "customData": {
+            "nodes": {
+              "inp1": 10
+            },
+            "constructorParamaters": [
+              "LEFT",
+              4,
+              {
+                "x": 100,
+                "y": 40,
+                "id": "lp_10000000002_4"
+              }
+            ]
+          }
+        }
+      ],
+      "DflipFlop": [
+        {
+          "x": 280,
+          "y": 150,
+          "objectType": "DflipFlop",
+          "label": "4-Bit Reg",
+          "direction": "RIGHT",
+          "labelDirection": "UP",
+          "propagationDelay": 10,
+          "customData": {
+            "nodes": {
+              "clockInp": 3,
+              "dInp": 4,
+              "qOutput": 5,
+              "qInvOutput": 6,
+              "reset": 7,
+              "preset": 8,
+              "en": 9
+            },
+            "constructorParamaters": [
+              "RIGHT",
+              4
+            ]
+          }
+        }
+      ],
+      "Text": [
+        {
+          "x": 140,
+          "y": 80,
+          "objectType": "Text",
+          "label": "4-Bit Register (D Flip-Flop with Enable)",
+          "direction": "RIGHT",
+          "labelDirection": "LEFT",
+          "propagationDelay": 10,
+          "customData": {
+            "values": {},
+            "nodes": {},
+            "constructorParamaters": [
+              "4-Bit Register (D Flip-Flop with Enable)",
+              16
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "layout": {
+        "width": 120,
+        "height": 120,
+        "title_x": 60,
+        "title_y": 13,
+        "titleEnabled": true
+      },
+      "verilogMetadata": {
+        "isVerilogCircuit": false,
+        "isMainCircuit": false,
+        "code": "// Project: 4-Bit Register Transfer and Common Bus System\n// CircuitVerse Verilog source\n// Four 4-bit registers share one 4-bit bus.\n// MODE=0: select one register as the bus source.\n// MODE=1: put external_data on the bus for loading a register.\n// WRITE=1: load the selected destination register on the rising clock edge.\n\nmodule register_transfer_common_bus (\n    input wire clk,\n    input wire [3:0] external_data,\n    input wire [1:0] src,\n    input wire [1:0] dst,\n    input wire mode,\n    input wire write,\n    output reg [3:0] R0,\n    output reg [3:0] R1,\n    output reg [3:0] R2,\n    output reg [3:0] R3,\n    output reg [3:0] common_bus\n);\n\n    // Source selection: choose one register to drive the common bus.\n    always @(*) begin\n        case (src)\n            2'b00: common_bus = R0;\n            2'b01: common_bus = R1;\n            2'b10: common_bus = R2;\n            2'b11: common_bus = R3;\n            default: common_bus = 4'b0000;\n        endcase\n\n        // MODE=1 selects external input instead of register data.\n        if (mode)\n            common_bus = external_data;\n    end\n\n    // Destination selection: only the selected register is loaded.\n    always @(posedge clk) begin\n        if (write) begin\n            case (dst)\n                2'b00: R0 <= common_bus;\n                2'b01: R1 <= common_bus;\n                2'b10: R2 <= common_bus;\n                2'b11: R3 <= common_bus;\n            endcase\n        end\n    end\n\nendmodule\n",
+        "subCircuitScopeIds": []
+      },
+      "allNodes": [
+        {
+          "x": 10,
+          "y": 0,
+          "type": 1,
+          "bitWidth": 1,
+          "label": "",
+          "connections": [
+            1
+          ]
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "type": 0,
+          "bitWidth": 1,
+          "label": "",
+          "connections": [
+            0
+          ]
+        },
+        {
+          "x": 10,
+          "y": 0,
+          "type": 1,
+          "bitWidth": 1,
+          "label": "",
+          "connections": [
+            10
+          ]
+        },
+        {
+          "x": 20,
+          "y": 0,
+          "type": 1,
+          "bitWidth": 2,
+          "label": "",
+          "connections": [
+            12
+          ]
+        },
+        {
+          "x": 20,
+          "y": 0,
+          "type": 0,
+          "bitWidth": 1,
+          "label": "",
+          "connections": [
+            11
+          ]
+        },
+        {
+          "x": -20,
+          "y": -30,
+          "type": 1,
+          "bitWidth": 1,
+          "label": "",
+          "connections": [
+            14
+          ]
+        },
+        {
+          "x": -20,
+          "y": -10,
+          "type": 1,
+          "bitWidth": 1,
+          "label": "",
+          "connections": [
+            17
+          ]
+        },
+        {
+          "x": -20,
+          "y": 10,
+          "type": 1,
+          "bitWidth": 1,
+          "label": "",
+          "connections": [
+            20
+          ]
+        },
+        {
+          "x": -20,
+          "y": 30,
+          "type": 1,
+          "bitWidth": 1,
+          "label": "",
+          "connections": [
+            23
+          ]
+        },
+        {
+          "x": 0,
+          "y": 30,
+          "type": 0,
+          "bitWidth": 2,
+          "label": "Control Signal",
+          "connections": [
+            12
+          ]
+        },
+        {
+          "x": 190,
+          "y": 200,
+          "type": 2,
+          "bitWidth": 1,
+          "label": "",
+          "connections": [
+            2,
+            11
+          ]
+        },
+        {
+          "x": 190,
+          "y": 220,
+          "type": 2,
+          "bitWidth": 1,
+          "label": "",
+          "connections": [
+            10,
+            4
+          ]
+        },
+        {
+          "x": 230,
+          "y": 280,
+          "type": 2,
+          "bitWidth": 2,
+          "label": "",
+          "connections": [
+            3,
+            9
+          ]
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "type": 0,
+          "bitWidth": 1,
+          "label": "",
+          "connections": [
+            15
+          ]
+        },
+        {
+          "x": 300,
+          "y": 190,
+          "type": 2,
+          "bitWidth": 1,
+          "label": "",
+          "connections": [
+            5,
+            15
+          ]
+        },
+        {
+          "x": 300,
+          "y": 140,
+          "type": 2,
+          "bitWidth": 1,
+          "label": "",
+          "connections": [
+            14,
+            13
+          ]
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "type": 0,
+          "bitWidth": 1,
+          "label": "",
+          "connections": [
+            18
+          ]
+        },
+        {
+          "x": 290,
+          "y": 210,
+          "type": 2,
+          "bitWidth": 1,
+          "label": "",
+          "connections": [
+            6,
+            18
+          ]
+        },
+        {
+          "x": 290,
+          "y": 190,
+          "type": 2,
+          "bitWidth": 1,
+          "label": "",
+          "connections": [
+            17,
+            16
+          ]
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "type": 0,
+          "bitWidth": 1,
+          "label": "",
+          "connections": [
+            21
+          ]
+        },
+        {
+          "x": 280,
+          "y": 230,
+          "type": 2,
+          "bitWidth": 1,
+          "label": "",
+          "connections": [
+            7,
+            21
+          ]
+        },
+        {
+          "x": 280,
+          "y": 240,
+          "type": 2,
+          "bitWidth": 1,
+          "label": "",
+          "connections": [
+            20,
+            19
+          ]
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "type": 0,
+          "bitWidth": 1,
+          "label": "",
+          "connections": [
+            24
+          ]
+        },
+        {
+          "x": 270,
+          "y": 250,
+          "type": 2,
+          "bitWidth": 1,
+          "label": "",
+          "connections": [
+            8,
+            24
+          ]
+        },
+        {
+          "x": 270,
+          "y": 290,
+          "type": 2,
+          "bitWidth": 1,
+          "label": "",
+          "connections": [
+            23,
+            22
+          ]
+        },
+        {
+          "x": 0,
+          "y": 20,
+          "type": 0,
+          "bitWidth": 4,
+          "label": "",
+          "connections": [
+            31
+          ]
+        },
+        {
+          "x": 0,
+          "y": 40,
+          "type": 0,
+          "bitWidth": 1,
+          "label": "",
+          "connections": [
+            32
+          ]
+        },
+        {
+          "x": 0,
+          "y": 60,
+          "type": 0,
+          "bitWidth": 1,
+          "label": "",
+          "connections": [
+            35
+          ]
+        },
+        {
+          "x": 100,
+          "y": 40,
+          "type": 1,
+          "bitWidth": 4,
+          "label": "",
+          "connections": [
+            36
+          ]
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "type": 0,
+          "bitWidth": 4,
+          "label": "",
+          "connections": [
+            30
+          ]
+        },
+        {
+          "x": 600,
+          "y": 110,
+          "type": 2,
+          "bitWidth": 4,
+          "label": "",
+          "connections": [
+            29,
+            31
+          ]
+        },
+        {
+          "x": 600,
+          "y": 140,
+          "type": 2,
+          "bitWidth": 4,
+          "label": "",
+          "connections": [
+            30,
+            25
+          ]
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "type": 0,
+          "bitWidth": 1,
+          "label": "",
+          "connections": [
+            26
+          ]
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "type": 0,
+          "bitWidth": 1,
+          "label": "",
+          "connections": [
+            34
+          ]
+        },
+        {
+          "x": 600,
+          "y": 210,
+          "type": 2,
+          "bitWidth": 1,
+          "label": "",
+          "connections": [
+            33,
+            35
+          ]
+        },
+        {
+          "x": 600,
+          "y": 180,
+          "type": 2,
+          "bitWidth": 1,
+          "label": "",
+          "connections": [
+            34,
+            27
+          ]
+        },
+        {
+          "x": 740,
+          "y": 160,
+          "type": 2,
+          "bitWidth": 4,
+          "label": "",
+          "connections": [
+            28,
+            37,
+            39
+          ]
+        },
+        {
+          "x": 40,
+          "y": 0,
+          "type": 0,
+          "bitWidth": 4,
+          "label": "",
+          "connections": [
+            36
+          ]
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "type": 0,
+          "bitWidth": 4,
+          "label": "",
+          "connections": [
+            39
+          ]
+        },
+        {
+          "x": 740,
+          "y": 210,
+          "type": 2,
+          "bitWidth": 4,
+          "label": "",
+          "connections": [
+            36,
+            38
+          ]
+        },
+        {
+          "x": 0,
+          "y": 20,
+          "type": 0,
+          "bitWidth": 4,
+          "label": "",
+          "connections": [
+            46
+          ]
+        },
+        {
+          "x": 0,
+          "y": 40,
+          "type": 0,
+          "bitWidth": 1,
+          "label": "",
+          "connections": [
+            47
+          ]
+        },
+        {
+          "x": 0,
+          "y": 60,
+          "type": 0,
+          "bitWidth": 1,
+          "label": "",
+          "connections": [
+            50
+          ]
+        },
+        {
+          "x": 100,
+          "y": 40,
+          "type": 1,
+          "bitWidth": 4,
+          "label": "",
+          "connections": [
+            51
+          ]
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "type": 0,
+          "bitWidth": 4,
+          "label": "",
+          "connections": [
+            45
+          ]
+        },
+        {
+          "x": 600,
+          "y": 280,
+          "type": 2,
+          "bitWidth": 4,
+          "label": "",
+          "connections": [
+            44,
+            46
+          ]
+        },
+        {
+          "x": 600,
+          "y": 310,
+          "type": 2,
+          "bitWidth": 4,
+          "label": "",
+          "connections": [
+            45,
+            40
+          ]
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "type": 0,
+          "bitWidth": 1,
+          "label": "",
+          "connections": [
+            41
+          ]
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "type": 0,
+          "bitWidth": 1,
+          "label": "",
+          "connections": [
+            49
+          ]
+        },
+        {
+          "x": 600,
+          "y": 380,
+          "type": 2,
+          "bitWidth": 1,
+          "label": "",
+          "connections": [
+            48,
+            50
+          ]
+        },
+        {
+          "x": 600,
+          "y": 350,
+          "type": 2,
+          "bitWidth": 1,
+          "label": "",
+          "connections": [
+            49,
+            42
+          ]
+        },
+        {
+          "x": 740,
+          "y": 330,
+          "type": 2,
+          "bitWidth": 4,
+          "label": "",
+          "connections": [
+            43,
+            52,
+            54
+          ]
+        },
+        {
+          "x": 40,
+          "y": 0,
+          "type": 0,
+          "bitWidth": 4,
+          "label": "",
+          "connections": [
+            51
+          ]
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "type": 0,
+          "bitWidth": 4,
+          "label": "",
+          "connections": [
+            54
+          ]
+        },
+        {
+          "x": 740,
+          "y": 380,
+          "type": 2,
+          "bitWidth": 4,
+          "label": "",
+          "connections": [
+            51,
+            53
+          ]
+        },
+        {
+          "x": 0,
+          "y": 20,
+          "type": 0,
+          "bitWidth": 4,
+          "label": "",
+          "connections": [
+            61
+          ]
+        },
+        {
+          "x": 0,
+          "y": 40,
+          "type": 0,
+          "bitWidth": 1,
+          "label": "",
+          "connections": [
+            62
+          ]
+        },
+        {
+          "x": 0,
+          "y": 60,
+          "type": 0,
+          "bitWidth": 1,
+          "label": "",
+          "connections": [
+            65
+          ]
+        },
+        {
+          "x": 100,
+          "y": 40,
+          "type": 1,
+          "bitWidth": 4,
+          "label": "",
+          "connections": [
+            66
+          ]
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "type": 0,
+          "bitWidth": 4,
+          "label": "",
+          "connections": [
+            60
+          ]
+        },
+        {
+          "x": 1040,
+          "y": 110,
+          "type": 2,
+          "bitWidth": 4,
+          "label": "",
+          "connections": [
+            59,
+            61
+          ]
+        },
+        {
+          "x": 1040,
+          "y": 140,
+          "type": 2,
+          "bitWidth": 4,
+          "label": "",
+          "connections": [
+            60,
+            55
+          ]
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "type": 0,
+          "bitWidth": 1,
+          "label": "",
+          "connections": [
+            56
+          ]
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "type": 0,
+          "bitWidth": 1,
+          "label": "",
+          "connections": [
+            64
+          ]
+        },
+        {
+          "x": 1040,
+          "y": 210,
+          "type": 2,
+          "bitWidth": 1,
+          "label": "",
+          "connections": [
+            63,
+            65
+          ]
+        },
+        {
+          "x": 1040,
+          "y": 180,
+          "type": 2,
+          "bitWidth": 1,
+          "label": "",
+          "connections": [
+            64,
+            57
+          ]
+        },
+        {
+          "x": 1180,
+          "y": 160,
+          "type": 2,
+          "bitWidth": 4,
+          "label": "",
+          "connections": [
+            58,
+            67,
+            69
+          ]
+        },
+        {
+          "x": 40,
+          "y": 0,
+          "type": 0,
+          "bitWidth": 4,
+          "label": "",
+          "connections": [
+            66
+          ]
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "type": 0,
+          "bitWidth": 4,
+          "label": "",
+          "connections": [
+            69
+          ]
+        },
+        {
+          "x": 1180,
+          "y": 210,
+          "type": 2,
+          "bitWidth": 4,
+          "label": "",
+          "connections": [
+            66,
+            68
+          ]
+        },
+        {
+          "x": 0,
+          "y": 20,
+          "type": 0,
+          "bitWidth": 4,
+          "label": "",
+          "connections": [
+            76
+          ]
+        },
+        {
+          "x": 0,
+          "y": 40,
+          "type": 0,
+          "bitWidth": 1,
+          "label": "",
+          "connections": [
+            77
+          ]
+        },
+        {
+          "x": 0,
+          "y": 60,
+          "type": 0,
+          "bitWidth": 1,
+          "label": "",
+          "connections": [
+            80
+          ]
+        },
+        {
+          "x": 100,
+          "y": 40,
+          "type": 1,
+          "bitWidth": 4,
+          "label": "",
+          "connections": [
+            81
+          ]
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "type": 0,
+          "bitWidth": 4,
+          "label": "",
+          "connections": [
+            75
+          ]
+        },
+        {
+          "x": 1040,
+          "y": 280,
+          "type": 2,
+          "bitWidth": 4,
+          "label": "",
+          "connections": [
+            74,
+            76
+          ]
+        },
+        {
+          "x": 1040,
+          "y": 310,
+          "type": 2,
+          "bitWidth": 4,
+          "label": "",
+          "connections": [
+            75,
+            70
+          ]
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "type": 0,
+          "bitWidth": 1,
+          "label": "",
+          "connections": [
+            71
+          ]
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "type": 0,
+          "bitWidth": 1,
+          "label": "",
+          "connections": [
+            79
+          ]
+        },
+        {
+          "x": 1040,
+          "y": 380,
+          "type": 2,
+          "bitWidth": 1,
+          "label": "",
+          "connections": [
+            78,
+            80
+          ]
+        },
+        {
+          "x": 1040,
+          "y": 350,
+          "type": 2,
+          "bitWidth": 1,
+          "label": "",
+          "connections": [
+            79,
+            72
+          ]
+        },
+        {
+          "x": 1180,
+          "y": 330,
+          "type": 2,
+          "bitWidth": 4,
+          "label": "",
+          "connections": [
+            73,
+            82,
+            84
+          ]
+        },
+        {
+          "x": 40,
+          "y": 0,
+          "type": 0,
+          "bitWidth": 4,
+          "label": "",
+          "connections": [
+            81
+          ]
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "type": 0,
+          "bitWidth": 4,
+          "label": "",
+          "connections": [
+            84
+          ]
+        },
+        {
+          "x": 1180,
+          "y": 380,
+          "type": 2,
+          "bitWidth": 4,
+          "label": "",
+          "connections": [
+            81,
+            83
+          ]
+        },
+        {
+          "x": -20,
+          "y": -30,
+          "type": 0,
+          "bitWidth": 4,
+          "label": "",
+          "connections": [
+            93
+          ]
+        },
+        {
+          "x": -20,
+          "y": -10,
+          "type": 0,
+          "bitWidth": 4,
+          "label": "",
+          "connections": [
+            96
+          ]
+        },
+        {
+          "x": -20,
+          "y": 10,
+          "type": 0,
+          "bitWidth": 4,
+          "label": "",
+          "connections": [
+            99
+          ]
+        },
+        {
+          "x": -20,
+          "y": 30,
+          "type": 0,
+          "bitWidth": 4,
+          "label": "",
+          "connections": [
+            102
+          ]
+        },
+        {
+          "x": 20,
+          "y": 0,
+          "type": 1,
+          "bitWidth": 4,
+          "label": "",
+          "connections": [
+            104
+          ]
+        },
+        {
+          "x": 0,
+          "y": 30,
+          "type": 0,
+          "bitWidth": 2,
+          "label": "Control Signal",
+          "connections": [
+            103
+          ]
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "type": 0,
+          "bitWidth": 4,
+          "label": "",
+          "connections": [
+            92
+          ]
+        },
+        {
+          "x": 600,
+          "y": 460,
+          "type": 2,
+          "bitWidth": 4,
+          "label": "",
+          "connections": [
+            91,
+            93
+          ]
+        },
+        {
+          "x": 600,
+          "y": 500,
+          "type": 2,
+          "bitWidth": 4,
+          "label": "",
+          "connections": [
+            92,
+            85
+          ]
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "type": 0,
+          "bitWidth": 4,
+          "label": "",
+          "connections": [
+            95
+          ]
+        },
+        {
+          "x": 590,
+          "y": 510,
+          "type": 2,
+          "bitWidth": 4,
+          "label": "",
+          "connections": [
+            94,
+            96
+          ]
+        },
+        {
+          "x": 590,
+          "y": 520,
+          "type": 2,
+          "bitWidth": 4,
+          "label": "",
+          "connections": [
+            95,
+            86
+          ]
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "type": 0,
+          "bitWidth": 4,
+          "label": "",
+          "connections": [
+            98
+          ]
+        },
+        {
+          "x": 590,
+          "y": 560,
+          "type": 2,
+          "bitWidth": 4,
+          "label": "",
+          "connections": [
+            97,
+            99
+          ]
+        },
+        {
+          "x": 590,
+          "y": 540,
+          "type": 2,
+          "bitWidth": 4,
+          "label": "",
+          "connections": [
+            98,
+            87
+          ]
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "type": 0,
+          "bitWidth": 4,
+          "label": "",
+          "connections": [
+            101
+          ]
+        },
+        {
+          "x": 600,
+          "y": 610,
+          "type": 2,
+          "bitWidth": 4,
+          "label": "",
+          "connections": [
+            100,
+            102
+          ]
+        },
+        {
+          "x": 600,
+          "y": 560,
+          "type": 2,
+          "bitWidth": 4,
+          "label": "",
+          "connections": [
+            101,
+            88
+          ]
+        },
+        {
+          "x": 20,
+          "y": 0,
+          "type": 1,
+          "bitWidth": 2,
+          "label": "",
+          "connections": [
+            90
+          ]
+        },
+        {
+          "x": -10,
+          "y": -10,
+          "type": 0,
+          "bitWidth": 4,
+          "label": "",
+          "connections": [
+            89
+          ]
+        },
+        {
+          "x": -10,
+          "y": 10,
+          "type": 0,
+          "bitWidth": 4,
+          "label": "",
+          "connections": [
+            110
+          ]
+        },
+        {
+          "x": 10,
+          "y": 0,
+          "type": 1,
+          "bitWidth": 4,
+          "label": "",
+          "connections": [
+            112
+          ]
+        },
+        {
+          "x": 0,
+          "y": 20,
+          "type": 0,
+          "bitWidth": 1,
+          "label": "Control Signal",
+          "connections": [
+            111
+          ]
+        },
+        {
+          "x": 40,
+          "y": 0,
+          "type": 1,
+          "bitWidth": 4,
+          "label": "",
+          "connections": [
+            109
+          ]
+        },
+        {
+          "x": 770,
+          "y": 580,
+          "type": 2,
+          "bitWidth": 4,
+          "label": "",
+          "connections": [
+            108,
+            110
+          ]
+        },
+        {
+          "x": 770,
+          "y": 550,
+          "type": 2,
+          "bitWidth": 4,
+          "label": "",
+          "connections": [
+            109,
+            105
+          ]
+        },
+        {
+          "x": 10,
+          "y": 0,
+          "type": 1,
+          "bitWidth": 1,
+          "label": "",
+          "connections": [
+            107
+          ]
+        },
+        {
+          "x": 840,
+          "y": 540,
+          "type": 2,
+          "bitWidth": 4,
+          "label": "",
+          "connections": [
+            106,
+            113,
+            115
+          ]
+        },
+        {
+          "x": 40,
+          "y": 0,
+          "type": 0,
+          "bitWidth": 4,
+          "label": "",
+          "connections": [
+            112
+          ]
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "type": 0,
+          "bitWidth": 4,
+          "label": "",
+          "connections": [
+            115
+          ]
+        },
+        {
+          "x": 840,
+          "y": 590,
+          "type": 2,
+          "bitWidth": 4,
+          "label": "",
+          "connections": [
+            112,
+            114
+          ]
+        }
+      ],
+      "id": "10000000001",
+      "name": "Main",
+      "restrictedCircuitElementsUsed": [],
+      "nodes": [
+        10,
+        11,
+        12,
+        14,
+        15,
+        17,
+        18,
+        20,
+        21,
+        23,
+        24,
+        30,
+        31,
+        34,
+        35,
+        36,
+        39,
+        45,
+        46,
+        49,
+        50,
+        51,
+        54,
+        60,
+        61,
+        64,
+        65,
+        66,
+        69,
+        75,
+        76,
+        79,
+        80,
+        81,
+        84,
+        92,
+        93,
+        95,
+        96,
+        98,
+        99,
+        101,
+        102,
+        109,
+        110,
+        112,
+        115
+      ],
+      "Input": [
+        {
+          "x": 120,
+          "y": 200,
+          "objectType": "Input",
+          "label": "write",
+          "direction": "RIGHT",
+          "labelDirection": "LEFT",
+          "propagationDelay": 0,
+          "customData": {
+            "nodes": {
+              "output1": 2
+            },
+            "values": {
+              "state": 0
+            },
+            "constructorParamaters": [
+              "RIGHT",
+              1,
+              {
+                "x": 0,
+                "y": 20,
+                "id": "lp_10000000001_1"
+              }
+            ]
+          }
+        },
+        {
+          "x": 120,
+          "y": 280,
+          "objectType": "Input",
+          "label": "dst",
+          "direction": "RIGHT",
+          "labelDirection": "LEFT",
+          "propagationDelay": 0,
+          "customData": {
+            "nodes": {
+              "output1": 3
+            },
+            "values": {
+              "state": 0
+            },
+            "constructorParamaters": [
+              "RIGHT",
+              2,
+              {
+                "x": 0,
+                "y": 40,
+                "id": "lp_10000000001_2"
+              }
+            ]
+          }
+        },
+        {
+          "x": 620,
+          "y": 660,
+          "objectType": "Input",
+          "label": "src",
+          "direction": "RIGHT",
+          "labelDirection": "LEFT",
+          "propagationDelay": 0,
+          "customData": {
+            "nodes": {
+              "output1": 103
+            },
+            "values": {
+              "state": 0
+            },
+            "constructorParamaters": [
+              "RIGHT",
+              2,
+              {
+                "x": 0,
+                "y": 60,
+                "id": "lp_10000000001_7"
+              }
+            ]
+          }
+        },
+        {
+          "x": 720,
+          "y": 580,
+          "objectType": "Input",
+          "label": "external_data",
+          "direction": "RIGHT",
+          "labelDirection": "DOWN",
+          "propagationDelay": 0,
+          "customData": {
+            "nodes": {
+              "output1": 108
+            },
+            "values": {
+              "state": 0
+            },
+            "constructorParamaters": [
+              "RIGHT",
+              4,
+              {
+                "x": 0,
+                "y": 80,
+                "id": "lp_10000000001_8"
+              }
+            ]
+          }
+        },
+        {
+          "x": 790,
+          "y": 650,
+          "objectType": "Input",
+          "label": "mode",
+          "direction": "RIGHT",
+          "labelDirection": "LEFT",
+          "propagationDelay": 0,
+          "customData": {
+            "nodes": {
+              "output1": 111
+            },
+            "values": {
+              "state": 0
+            },
+            "constructorParamaters": [
+              "RIGHT",
+              1,
+              {
+                "x": 0,
+                "y": 100,
+                "id": "lp_10000000001_9"
+              }
+            ]
+          }
+        }
+      ],
+      "Output": [
+        {
+          "x": 800,
+          "y": 160,
+          "objectType": "Output",
+          "label": "R0",
+          "direction": "LEFT",
+          "labelDirection": "RIGHT",
+          "propagationDelay": 0,
+          "customData": {
+            "nodes": {
+              "inp1": 37
+            },
+            "constructorParamaters": [
+              "LEFT",
+              4,
+              {
+                "x": 120,
+                "y": 20,
+                "id": "lp_10000000001_3"
+              }
+            ]
+          }
+        },
+        {
+          "x": 800,
+          "y": 330,
+          "objectType": "Output",
+          "label": "R1",
+          "direction": "LEFT",
+          "labelDirection": "RIGHT",
+          "propagationDelay": 0,
+          "customData": {
+            "nodes": {
+              "inp1": 52
+            },
+            "constructorParamaters": [
+              "LEFT",
+              4,
+              {
+                "x": 120,
+                "y": 40,
+                "id": "lp_10000000001_4"
+              }
+            ]
+          }
+        },
+        {
+          "x": 1240,
+          "y": 160,
+          "objectType": "Output",
+          "label": "R2",
+          "direction": "LEFT",
+          "labelDirection": "RIGHT",
+          "propagationDelay": 0,
+          "customData": {
+            "nodes": {
+              "inp1": 67
+            },
+            "constructorParamaters": [
+              "LEFT",
+              4,
+              {
+                "x": 120,
+                "y": 60,
+                "id": "lp_10000000001_5"
+              }
+            ]
+          }
+        },
+        {
+          "x": 1240,
+          "y": 330,
+          "objectType": "Output",
+          "label": "R3",
+          "direction": "LEFT",
+          "labelDirection": "RIGHT",
+          "propagationDelay": 0,
+          "customData": {
+            "nodes": {
+              "inp1": 82
+            },
+            "constructorParamaters": [
+              "LEFT",
+              4,
+              {
+                "x": 120,
+                "y": 80,
+                "id": "lp_10000000001_6"
+              }
+            ]
+          }
+        },
+        {
+          "x": 920,
+          "y": 540,
+          "objectType": "Output",
+          "label": "common_bus",
+          "direction": "LEFT",
+          "labelDirection": "RIGHT",
+          "propagationDelay": 0,
+          "customData": {
+            "nodes": {
+              "inp1": 113
+            },
+            "constructorParamaters": [
+              "LEFT",
+              4,
+              {
+                "x": 120,
+                "y": 100,
+                "id": "lp_10000000001_10"
+              }
+            ]
+          }
+        }
+      ],
+      "Clock": [
+        {
+          "x": 120,
+          "y": 120,
+          "objectType": "Clock",
+          "label": "clk",
+          "direction": "RIGHT",
+          "labelDirection": "LEFT",
+          "propagationDelay": 0,
+          "customData": {
+            "nodes": {
+              "output1": 0
+            },
+            "constructorParamaters": [
+              "RIGHT"
+            ]
+          }
+        }
+      ],
+      "Multiplexer": [
+        {
+          "x": 640,
+          "y": 530,
+          "objectType": "Multiplexer",
+          "label": "Source Mux",
+          "direction": "RIGHT",
+          "labelDirection": "UP",
+          "propagationDelay": 10,
+          "customData": {
+            "nodes": {
+              "inp": [
+                85,
+                86,
+                87,
+                88
+              ],
+              "output1": 89,
+              "controlSignalInput": 90
+            },
+            "constructorParamaters": [
+              "RIGHT",
+              4,
+              2
+            ]
+          }
+        },
+        {
+          "x": 800,
+          "y": 540,
+          "objectType": "Multiplexer",
+          "label": "Mode Mux",
+          "direction": "RIGHT",
+          "labelDirection": "UP",
+          "propagationDelay": 10,
+          "customData": {
+            "nodes": {
+              "inp": [
+                104,
+                105
+              ],
+              "output1": 106,
+              "controlSignalInput": 107
+            },
+            "constructorParamaters": [
+              "RIGHT",
+              4,
+              1
+            ]
+          }
+        }
+      ],
+      "Demultiplexer": [
+        {
+          "x": 230,
+          "y": 220,
+          "objectType": "Demultiplexer",
+          "label": "Write Enable",
+          "direction": "LEFT",
+          "labelDirection": "UP",
+          "propagationDelay": 10,
+          "customData": {
+            "nodes": {
+              "output1": [
+                5,
+                6,
+                7,
+                8
+              ],
+              "input": 4,
+              "controlSignalInput": 9
+            },
+            "constructorParamaters": [
+              "LEFT",
+              1,
+              2
+            ]
+          }
+        }
+      ],
+      "Tunnel": [
+        {
+          "x": 150,
+          "y": 120,
+          "objectType": "Tunnel",
+          "label": "",
+          "direction": "RIGHT",
+          "labelDirection": "LEFT",
+          "propagationDelay": 0,
+          "customData": {
+            "constructorParamaters": [
+              "RIGHT",
+              1,
+              "CLK"
+            ],
+            "nodes": {
+              "inp1": 1
+            },
+            "values": {
+              "identifier": "CLK"
+            }
+          }
+        },
+        {
+          "x": 330,
+          "y": 140,
+          "objectType": "Tunnel",
+          "label": "",
+          "direction": "RIGHT",
+          "labelDirection": "LEFT",
+          "propagationDelay": 0,
+          "customData": {
+            "constructorParamaters": [
+              "RIGHT",
+              1,
+              "EN0"
+            ],
+            "nodes": {
+              "inp1": 13
+            },
+            "values": {
+              "identifier": "EN0"
+            }
+          }
+        },
+        {
+          "x": 330,
+          "y": 190,
+          "objectType": "Tunnel",
+          "label": "",
+          "direction": "RIGHT",
+          "labelDirection": "LEFT",
+          "propagationDelay": 0,
+          "customData": {
+            "constructorParamaters": [
+              "RIGHT",
+              1,
+              "EN1"
+            ],
+            "nodes": {
+              "inp1": 16
+            },
+            "values": {
+              "identifier": "EN1"
+            }
+          }
+        },
+        {
+          "x": 330,
+          "y": 240,
+          "objectType": "Tunnel",
+          "label": "",
+          "direction": "RIGHT",
+          "labelDirection": "LEFT",
+          "propagationDelay": 0,
+          "customData": {
+            "constructorParamaters": [
+              "RIGHT",
+              1,
+              "EN2"
+            ],
+            "nodes": {
+              "inp1": 19
+            },
+            "values": {
+              "identifier": "EN2"
+            }
+          }
+        },
+        {
+          "x": 330,
+          "y": 290,
+          "objectType": "Tunnel",
+          "label": "",
+          "direction": "RIGHT",
+          "labelDirection": "LEFT",
+          "propagationDelay": 0,
+          "customData": {
+            "constructorParamaters": [
+              "RIGHT",
+              1,
+              "EN3"
+            ],
+            "nodes": {
+              "inp1": 22
+            },
+            "values": {
+              "identifier": "EN3"
+            }
+          }
+        },
+        {
+          "x": 580,
+          "y": 110,
+          "objectType": "Tunnel",
+          "label": "",
+          "direction": "LEFT",
+          "labelDirection": "LEFT",
+          "propagationDelay": 0,
+          "customData": {
+            "constructorParamaters": [
+              "LEFT",
+              4,
+              "BUS"
+            ],
+            "nodes": {
+              "inp1": 29
+            },
+            "values": {
+              "identifier": "BUS"
+            }
+          }
+        },
+        {
+          "x": 580,
+          "y": 160,
+          "objectType": "Tunnel",
+          "label": "",
+          "direction": "LEFT",
+          "labelDirection": "LEFT",
+          "propagationDelay": 0,
+          "customData": {
+            "constructorParamaters": [
+              "LEFT",
+              1,
+              "EN0"
+            ],
+            "nodes": {
+              "inp1": 32
+            },
+            "values": {
+              "identifier": "EN0"
+            }
+          }
+        },
+        {
+          "x": 580,
+          "y": 210,
+          "objectType": "Tunnel",
+          "label": "",
+          "direction": "LEFT",
+          "labelDirection": "LEFT",
+          "propagationDelay": 0,
+          "customData": {
+            "constructorParamaters": [
+              "LEFT",
+              1,
+              "CLK"
+            ],
+            "nodes": {
+              "inp1": 33
+            },
+            "values": {
+              "identifier": "CLK"
+            }
+          }
+        },
+        {
+          "x": 760,
+          "y": 210,
+          "objectType": "Tunnel",
+          "label": "",
+          "direction": "RIGHT",
+          "labelDirection": "LEFT",
+          "propagationDelay": 0,
+          "customData": {
+            "constructorParamaters": [
+              "RIGHT",
+              4,
+              "R0"
+            ],
+            "nodes": {
+              "inp1": 38
+            },
+            "values": {
+              "identifier": "R0"
+            }
+          }
+        },
+        {
+          "x": 580,
+          "y": 280,
+          "objectType": "Tunnel",
+          "label": "",
+          "direction": "LEFT",
+          "labelDirection": "LEFT",
+          "propagationDelay": 0,
+          "customData": {
+            "constructorParamaters": [
+              "LEFT",
+              4,
+              "BUS"
+            ],
+            "nodes": {
+              "inp1": 44
+            },
+            "values": {
+              "identifier": "BUS"
+            }
+          }
+        },
+        {
+          "x": 580,
+          "y": 330,
+          "objectType": "Tunnel",
+          "label": "",
+          "direction": "LEFT",
+          "labelDirection": "LEFT",
+          "propagationDelay": 0,
+          "customData": {
+            "constructorParamaters": [
+              "LEFT",
+              1,
+              "EN1"
+            ],
+            "nodes": {
+              "inp1": 47
+            },
+            "values": {
+              "identifier": "EN1"
+            }
+          }
+        },
+        {
+          "x": 580,
+          "y": 380,
+          "objectType": "Tunnel",
+          "label": "",
+          "direction": "LEFT",
+          "labelDirection": "LEFT",
+          "propagationDelay": 0,
+          "customData": {
+            "constructorParamaters": [
+              "LEFT",
+              1,
+              "CLK"
+            ],
+            "nodes": {
+              "inp1": 48
+            },
+            "values": {
+              "identifier": "CLK"
+            }
+          }
+        },
+        {
+          "x": 760,
+          "y": 380,
+          "objectType": "Tunnel",
+          "label": "",
+          "direction": "RIGHT",
+          "labelDirection": "LEFT",
+          "propagationDelay": 0,
+          "customData": {
+            "constructorParamaters": [
+              "RIGHT",
+              4,
+              "R1"
+            ],
+            "nodes": {
+              "inp1": 53
+            },
+            "values": {
+              "identifier": "R1"
+            }
+          }
+        },
+        {
+          "x": 1020,
+          "y": 110,
+          "objectType": "Tunnel",
+          "label": "",
+          "direction": "LEFT",
+          "labelDirection": "LEFT",
+          "propagationDelay": 0,
+          "customData": {
+            "constructorParamaters": [
+              "LEFT",
+              4,
+              "BUS"
+            ],
+            "nodes": {
+              "inp1": 59
+            },
+            "values": {
+              "identifier": "BUS"
+            }
+          }
+        },
+        {
+          "x": 1020,
+          "y": 160,
+          "objectType": "Tunnel",
+          "label": "",
+          "direction": "LEFT",
+          "labelDirection": "LEFT",
+          "propagationDelay": 0,
+          "customData": {
+            "constructorParamaters": [
+              "LEFT",
+              1,
+              "EN2"
+            ],
+            "nodes": {
+              "inp1": 62
+            },
+            "values": {
+              "identifier": "EN2"
+            }
+          }
+        },
+        {
+          "x": 1020,
+          "y": 210,
+          "objectType": "Tunnel",
+          "label": "",
+          "direction": "LEFT",
+          "labelDirection": "LEFT",
+          "propagationDelay": 0,
+          "customData": {
+            "constructorParamaters": [
+              "LEFT",
+              1,
+              "CLK"
+            ],
+            "nodes": {
+              "inp1": 63
+            },
+            "values": {
+              "identifier": "CLK"
+            }
+          }
+        },
+        {
+          "x": 1200,
+          "y": 210,
+          "objectType": "Tunnel",
+          "label": "",
+          "direction": "RIGHT",
+          "labelDirection": "LEFT",
+          "propagationDelay": 0,
+          "customData": {
+            "constructorParamaters": [
+              "RIGHT",
+              4,
+              "R2"
+            ],
+            "nodes": {
+              "inp1": 68
+            },
+            "values": {
+              "identifier": "R2"
+            }
+          }
+        },
+        {
+          "x": 1020,
+          "y": 280,
+          "objectType": "Tunnel",
+          "label": "",
+          "direction": "LEFT",
+          "labelDirection": "LEFT",
+          "propagationDelay": 0,
+          "customData": {
+            "constructorParamaters": [
+              "LEFT",
+              4,
+              "BUS"
+            ],
+            "nodes": {
+              "inp1": 74
+            },
+            "values": {
+              "identifier": "BUS"
+            }
+          }
+        },
+        {
+          "x": 1020,
+          "y": 330,
+          "objectType": "Tunnel",
+          "label": "",
+          "direction": "LEFT",
+          "labelDirection": "LEFT",
+          "propagationDelay": 0,
+          "customData": {
+            "constructorParamaters": [
+              "LEFT",
+              1,
+              "EN3"
+            ],
+            "nodes": {
+              "inp1": 77
+            },
+            "values": {
+              "identifier": "EN3"
+            }
+          }
+        },
+        {
+          "x": 1020,
+          "y": 380,
+          "objectType": "Tunnel",
+          "label": "",
+          "direction": "LEFT",
+          "labelDirection": "LEFT",
+          "propagationDelay": 0,
+          "customData": {
+            "constructorParamaters": [
+              "LEFT",
+              1,
+              "CLK"
+            ],
+            "nodes": {
+              "inp1": 78
+            },
+            "values": {
+              "identifier": "CLK"
+            }
+          }
+        },
+        {
+          "x": 1200,
+          "y": 380,
+          "objectType": "Tunnel",
+          "label": "",
+          "direction": "RIGHT",
+          "labelDirection": "LEFT",
+          "propagationDelay": 0,
+          "customData": {
+            "constructorParamaters": [
+              "RIGHT",
+              4,
+              "R3"
+            ],
+            "nodes": {
+              "inp1": 83
+            },
+            "values": {
+              "identifier": "R3"
+            }
+          }
+        },
+        {
+          "x": 560,
+          "y": 460,
+          "objectType": "Tunnel",
+          "label": "",
+          "direction": "LEFT",
+          "labelDirection": "LEFT",
+          "propagationDelay": 0,
+          "customData": {
+            "constructorParamaters": [
+              "LEFT",
+              4,
+              "R0"
+            ],
+            "nodes": {
+              "inp1": 91
+            },
+            "values": {
+              "identifier": "R0"
+            }
+          }
+        },
+        {
+          "x": 560,
+          "y": 510,
+          "objectType": "Tunnel",
+          "label": "",
+          "direction": "LEFT",
+          "labelDirection": "LEFT",
+          "propagationDelay": 0,
+          "customData": {
+            "constructorParamaters": [
+              "LEFT",
+              4,
+              "R1"
+            ],
+            "nodes": {
+              "inp1": 94
+            },
+            "values": {
+              "identifier": "R1"
+            }
+          }
+        },
+        {
+          "x": 560,
+          "y": 560,
+          "objectType": "Tunnel",
+          "label": "",
+          "direction": "LEFT",
+          "labelDirection": "LEFT",
+          "propagationDelay": 0,
+          "customData": {
+            "constructorParamaters": [
+              "LEFT",
+              4,
+              "R2"
+            ],
+            "nodes": {
+              "inp1": 97
+            },
+            "values": {
+              "identifier": "R2"
+            }
+          }
+        },
+        {
+          "x": 560,
+          "y": 610,
+          "objectType": "Tunnel",
+          "label": "",
+          "direction": "LEFT",
+          "labelDirection": "LEFT",
+          "propagationDelay": 0,
+          "customData": {
+            "constructorParamaters": [
+              "LEFT",
+              4,
+              "R3"
+            ],
+            "nodes": {
+              "inp1": 100
+            },
+            "values": {
+              "identifier": "R3"
+            }
+          }
+        },
+        {
+          "x": 860,
+          "y": 590,
+          "objectType": "Tunnel",
+          "label": "",
+          "direction": "RIGHT",
+          "labelDirection": "LEFT",
+          "propagationDelay": 0,
+          "customData": {
+            "constructorParamaters": [
+              "RIGHT",
+              4,
+              "BUS"
+            ],
+            "nodes": {
+              "inp1": 114
+            },
+            "values": {
+              "identifier": "BUS"
+            }
+          }
+        }
+      ],
+      "SubCircuit": [
+        {
+          "x": 620,
+          "y": 120,
+          "id": "10000000002",
+          "label": "R0",
+          "labelDirection": "UP",
+          "inputNodes": [
+            25,
+            26,
+            27
+          ],
+          "outputNodes": [
+            28
+          ],
+          "version": "2.0"
+        },
+        {
+          "x": 620,
+          "y": 290,
+          "id": "10000000002",
+          "label": "R1",
+          "labelDirection": "UP",
+          "inputNodes": [
+            40,
+            41,
+            42
+          ],
+          "outputNodes": [
+            43
+          ],
+          "version": "2.0"
+        },
+        {
+          "x": 1060,
+          "y": 120,
+          "id": "10000000002",
+          "label": "R2",
+          "labelDirection": "UP",
+          "inputNodes": [
+            55,
+            56,
+            57
+          ],
+          "outputNodes": [
+            58
+          ],
+          "version": "2.0"
+        },
+        {
+          "x": 1060,
+          "y": 290,
+          "id": "10000000002",
+          "label": "R3",
+          "labelDirection": "UP",
+          "inputNodes": [
+            70,
+            71,
+            72
+          ],
+          "outputNodes": [
+            73
+          ],
+          "version": "2.0"
+        }
+      ],
+      "Text": [
+        {
+          "x": 80,
+          "y": 40,
+          "objectType": "Text",
+          "label": "4-Bit Register Transfer & Common Bus System (Simplified)",
+          "direction": "RIGHT",
+          "labelDirection": "LEFT",
+          "propagationDelay": 10,
+          "customData": {
+            "values": {},
+            "nodes": {},
+            "constructorParamaters": [
+              "4-Bit Register Transfer & Common Bus System (Simplified)",
+              20
+            ]
+          }
+        },
+        {
+          "x": 80,
+          "y": 80,
+          "objectType": "Text",
+          "label": "1. Clock & Destination Write Control",
+          "direction": "RIGHT",
+          "labelDirection": "LEFT",
+          "propagationDelay": 10,
+          "customData": {
+            "values": {},
+            "nodes": {},
+            "constructorParamaters": [
+              "1. Clock & Destination Write Control",
+              15
+            ]
+          }
+        },
+        {
+          "x": 500,
+          "y": 70,
+          "objectType": "Text",
+          "label": "2. Four 4-Bit Registers (R0 - R3)",
+          "direction": "RIGHT",
+          "labelDirection": "LEFT",
+          "propagationDelay": 10,
+          "customData": {
+            "values": {},
+            "nodes": {},
+            "constructorParamaters": [
+              "2. Four 4-Bit Registers (R0 - R3)",
+              15
+            ]
+          }
+        },
+        {
+          "x": 440,
+          "y": 430,
+          "objectType": "Text",
+          "label": "3. Common Bus Selection (Source Mux + Mode Mux)",
+          "direction": "RIGHT",
+          "labelDirection": "LEFT",
+          "propagationDelay": 10,
+          "customData": {
+            "values": {},
+            "nodes": {},
+            "constructorParamaters": [
+              "3. Common Bus Selection (Source Mux + Mode Mux)",
+              15
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
