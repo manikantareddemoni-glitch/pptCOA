@@ -261,18 +261,23 @@ export function SlideBodyContent({ slideIndex }: { slideIndex: number }) {
     return <RegisterSim />;
   }
 
-  // Slide 07: How a Multiplexer & Demultiplexer Work — Lokesh
+  // Slide 07: How a 4:1 Multiplexer Works (Picks Source) — Anilkumar
   if (slideIndex === 6) {
-    return <MuxSim />;
+    return <MuxSim mode="mux" />;
   }
 
-  // Slide 08: How Our 4-Bit ALU Works — Anilkumar
+  // Slide 08: How a 1:4 Demultiplexer Works (Enables Target) — Anilkumar
   if (slideIndex === 7) {
+    return <MuxSim mode="demux" />;
+  }
+
+  // Slide 09: How Our 4-Bit ALU Works — Lokesh
+  if (slideIndex === 8) {
     return <AluPipelineSim />;
   }
 
-  // Slide 09: System Architecture (5-Part Circuit) — Anilkumar
-  if (slideIndex === 8) {
+  // Slide 10: System Architecture (5-Part Circuit) — Lokesh
+  if (slideIndex === 9) {
     return (
       <div style={{ display: "flex", flexDirection: "column", gap: 12, flex: 1, minHeight: 0 }}>
         <div className="box anim-1" style={{ flex: 1.05, justifyContent: "center", padding: "14px 20px" }}>
@@ -302,8 +307,8 @@ export function SlideBodyContent({ slideIndex }: { slideIndex: number }) {
     );
   }
 
-  // Slide 10: Components Used in Our Project — Anilkumar
-  if (slideIndex === 9) {
+  // Slide 11: Components Used in Our Project — Lokesh
+  if (slideIndex === 10) {
     const rows = [
       ["REG_4BIT (SubCircuit)", "4", "4-bit", "Saves a 4-bit number (R0–R3) when Enable = 1 and Clock ticks."],
       ["ALU_4BIT (SubCircuit)", "1", "4-bit", "Calculates ADD, SUB, AND, XOR and checks Carry and Zero flags."],
@@ -344,8 +349,8 @@ export function SlideBodyContent({ slideIndex }: { slideIndex: number }) {
     );
   }
 
-  // Slide 11: Complete CircuitVerse Circuit Diagram — Shishira
-  if (slideIndex === 10) {
+  // Slide 12: Complete CircuitVerse Circuit Diagram — Shishira
+  if (slideIndex === 11) {
     return (
       <div style={{ display: "flex", flexDirection: "column", gap: 10, flex: 1, minHeight: 0 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
@@ -373,8 +378,8 @@ export function SlideBodyContent({ slideIndex }: { slideIndex: number }) {
     );
   }
 
-  // Slide 12: Control Signals & Simple Truth Tables — Shishira
-  if (slideIndex === 11) {
+  // Slide 13: Control Signals & Simple Truth Tables — Shishira
+  if (slideIndex === 12) {
     return (
       <div className="grid-2">
         <div style={{ display: "flex", flexDirection: "column", gap: 10, height: "100%", minHeight: 0 }} className="anim-1">
@@ -434,8 +439,8 @@ export function SlideBodyContent({ slideIndex }: { slideIndex: number }) {
     );
   }
 
-  // Slide 13: Real-World Uses, Limits & Future Upgrades — Shishira
-  if (slideIndex === 12) {
+  // Slide 14: Real-World Uses, Limits & Future Upgrades — Shishira
+  if (slideIndex === 13) {
     return (
       <div style={{ display: "flex", flexDirection: "column", gap: 12, flex: 1, minHeight: 0 }}>
         <div className="box anim-1" style={{ flex: 0.95, justifyContent: "space-evenly", padding: "16px 22px" }}>
