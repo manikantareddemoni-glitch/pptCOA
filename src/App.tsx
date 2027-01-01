@@ -96,7 +96,7 @@ export function App() {
             {/* Footer */}
             <footer className="ppt-footer">
               <span>Computer Organization and Architecture (COA) • CircuitVerse Project</span>
-              <span>LG-1 • LOKESH • SHISHIRA • CHATHWIK SRI SAI • MANIKANTA • ANILKUMAR</span>
+              <span>LG-1 • Presenter: {slide.presenter}</span>
               <div className="ppt-progress-track">
                 <div className="ppt-progress-fill" style={{ width: `${((slideIdx + 1) / total) * 100}%` }} />
               </div>

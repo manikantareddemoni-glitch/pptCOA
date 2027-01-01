@@ -40,7 +40,7 @@ export function CommonBusFlowSim() {
   const cur = STEPS[stepIdx];
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 14, flex: 1 }}>
+    <div style={{ display: "flex", flexDirection: "column", gap: 10, flex: 1, minHeight: 0 }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12 }}>
         <div className="tab-row">
           {STEPS.map((s, idx) => (
@@ -67,8 +67,8 @@ export function CommonBusFlowSim() {
         </button>
       </div>
 
-      <div className="box" style={{ flex: 1, justifyContent: "center", padding: 14 }}>
-        <svg viewBox="0 0 1100 295" style={{ width: "100%", flex: 1 }}>
+      <div className="box" style={{ flex: 1, justifyContent: "center", padding: 12, minHeight: 0 }}>
+        <svg viewBox="0 0 1100 295" style={{ width: "100%", flex: 1, maxHeight: 330 }}>
           <defs>
             <marker id="busFlowArr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
               <path d="M0,1 L7,4 L0,7 Z" fill="#4F46E5" />
@@ -160,8 +160,12 @@ export function CommonBusFlowSim() {
         </svg>
       </div>
 
-      <div className="note-banner">
+      <div className="note-banner" style={{ padding: "9px 14px", fontSize: 14 }}>
         <strong>In Simple Words:</strong> All 4 registers share <strong>one bus road</strong>. Only one register puts data onto the road (<code className="code-chip">src</code>), and only one register picks it up (<code className="code-chip">dst</code>) when the clock ticks!
+      </div>
+
+      <div className="contrib-banner">
+        <strong>Contribution — MANIKANTA (252U1R1220):</strong> Designed the Common Bus transfer control flow, verified <code className="code-chip">src</code>/<code className="code-chip">dst</code>/<code className="code-chip">write</code> routing without clashes, and matched the Verilog bus model.
       </div>
     </div>
   );

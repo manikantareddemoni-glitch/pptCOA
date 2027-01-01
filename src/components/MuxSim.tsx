@@ -31,7 +31,7 @@ export function MuxSim() {
   const selectedVal = regs[src];
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 10, flex: 1 }}>
+    <div style={{ display: "flex", flexDirection: "column", gap: 8, flex: 1, minHeight: 0 }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
         <span style={{ fontSize: 14, color: "var(--ink-secondary)" }}>
           <strong>MUX</strong> picks <strong>1 source register</strong> to read; <strong>DEMUX</strong> turns ON <strong>1 target register</strong> to write.
@@ -234,6 +234,10 @@ export function MuxSim() {
             Only <code className="md-inline-code">R{dst}</code> is unlocked when <code className="md-inline-code">write = 1</code>.
           </div>
         </div>
+      </div>
+
+      <div className="contrib-banner">
+        <strong>Contribution — ANILKUMAR (252U1R1221):</strong> Built and verified the 4:1 Source/Bus Multiplexers (<code className="code-chip">src</code>, <code className="code-chip">src_b</code>, <code className="code-chip">bus_sel</code>) and 1:4 Write-Enable Demultiplexer (<code className="code-chip">EN0–EN3</code>).
       </div>
     </div>
   );

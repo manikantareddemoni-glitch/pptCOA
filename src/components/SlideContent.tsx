@@ -169,42 +169,129 @@ export function SlideBodyContent({ slideIndex }: { slideIndex: number }) {
     return <CommonBusFlowSim />;
   }
 
-  // Slide 05: How a 4-Bit Register Works
+  // Slide 05: 4-Bit Register Part 1 (Internal D Flip-Flop Structure) — Chathwik
   if (slideIndex === 4) {
+    return (
+      <div style={{ display: "flex", flexDirection: "column", gap: 12, flex: 1, minHeight: 0 }}>
+        <div className="grid-2" style={{ flex: 1, minHeight: 0 }}>
+          <div className="box anim-1" style={{ justifyContent: "space-between", padding: "18px 22px" }}>
+            <h2>Inside Our REG_4BIT SubCircuit</h2>
+            <ul className="simple-list" style={{ fontSize: 15.5, gap: 10 }}>
+              <li><strong>4 D Flip-Flops Together:</strong> Each flip-flop saves <strong>1 bit</strong> (<code className="code-chip">D3..D0</code> → <code className="code-chip">Q3..Q0</code>), so together they store one 4-bit number.</li>
+              <li><strong>Shared Clock (<code className="code-chip">CLK ↑</code>):</strong> All 4 flip-flops update at the exact same rising edge (<code className="code-chip">0 → 1</code>).</li>
+              <li><strong>Write Enable (<code className="code-chip">EN</code>):</strong> A 2:1 mux inside selects new input <code className="code-chip">D</code> when <code className="code-chip">EN = 1</code>, or feeds <code className="code-chip">Q</code> back when <code className="code-chip">EN = 0</code>.</li>
+              <li><strong>Master Reset (<code className="code-chip">RST</code>):</strong> Clears all 4 flip-flops back to <code className="code-chip">0000</code> immediately.</li>
+            </ul>
+            <table className="simple-table compact" style={{ fontSize: 13 }}>
+              <thead>
+                <tr>
+                  <th>RST</th>
+                  <th>EN</th>
+                  <th>CLK</th>
+                  <th>Register Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code className="code-chip">1</code></td><td><code className="code-chip">X</code></td><td><code className="code-chip">X</code></td><td><strong>Reset:</strong> Clear <code className="code-chip">Q ← 0000</code></td></tr>
+                <tr><td><code className="code-chip">0</code></td><td><code className="code-chip">0</code></td><td><code className="code-chip">↑</code></td><td><strong>Hold:</strong> Keep old value <code className="code-chip">Q</code></td></tr>
+                <tr><td><code className="code-chip">0</code></td><td><code className="code-chip">1</code></td><td><code className="code-chip">↑</code></td><td><strong>Load:</strong> Save new input <code className="code-chip">Q ← D</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div className="box accent-teal anim-2" style={{ justifyContent: "space-between", padding: "18px 22px" }}>
+            <h2>4 Parallel D Flip-Flops (R0–R3 Bank)</h2>
+            <svg viewBox="0 0 500 285" style={{ width: "100%", flex: 1 }}>
+              <defs>
+                <marker id="dffArr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+                  <path d="M0,1 L6,3.5 L0,6 Z" fill="#4F46E5" />
+                </marker>
+                <marker id="dffGreen" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+                  <path d="M0,1 L6,3.5 L0,6 Z" fill="#059669" />
+                </marker>
+              </defs>
+
+              <rect x="118" y="10" width="264" height="242" rx="10" fill="#F8FAFC" stroke="#94A3B8" strokeDasharray="6 4" strokeWidth="1.5" />
+              <text x="250" y="30" textAnchor="middle" fontFamily="IBM Plex Mono" fontSize="11.5" fontWeight="700" fill="#475569">
+                SUBCIRCUIT: REG_4BIT
+              </text>
+
+              {[3, 2, 1, 0].map((bit, idx) => {
+                const y = 44 + idx * 50;
+                return (
+                  <g key={bit}>
+                    <rect x="16" y={y + 6} width="54" height="26" rx="5" fill="#EEF2FF" stroke="#818CF8" />
+                    <text x="43" y={y + 23} textAnchor="middle" fontFamily="IBM Plex Mono" fontSize="11.5" fontWeight="700" fill="#3730A3">
+                      D{bit}
+                    </text>
+                    <line x1="70" y1={y + 19} x2="178" y2={y + 19} stroke="#4F46E5" strokeWidth="2.2" className="wire-flow" markerEnd="url(#dffArr)" />
+
+                    <rect x="184" y={y + 2} width="132" height="34" rx="6" fill="#FFFFFF" stroke="#0F172A" strokeWidth="1.6" />
+                    <text x="250" y={y + 23} textAnchor="middle" fontFamily="IBM Plex Mono" fontSize="11.5" fontWeight="700" fill="#0F172A">
+                      D-FF Bit {bit}
+                    </text>
+
+                    <line x1="316" y1={y + 19} x2="424" y2={y + 19} stroke="#059669" strokeWidth="2.2" className="wire-flow" markerEnd="url(#dffGreen)" />
+                    <rect x="430" y={y + 6} width="54" height="26" rx="5" fill="#ECFDF5" stroke="#6EE7B7" />
+                    <text x="457" y={y + 23} textAnchor="middle" fontFamily="IBM Plex Mono" fontSize="11.5" fontWeight="700" fill="#065F46">
+                      Q{bit}
+                    </text>
+                  </g>
+                );
+              })}
+
+              <rect x="132" y="258" width="72" height="22" rx="5" fill="#ECFDF5" stroke="#6EE7B7" />
+              <text x="168" y="273" textAnchor="middle" fontFamily="IBM Plex Mono" fontSize="10.5" fontWeight="700" fill="#065F46">EN</text>
+              <rect x="214" y="258" width="72" height="22" rx="5" fill="#EEF2FF" stroke="#818CF8" />
+              <text x="250" y="273" textAnchor="middle" fontFamily="IBM Plex Mono" fontSize="10.5" fontWeight="700" fill="#3730A3">CLK ↑</text>
+              <rect x="296" y="258" width="72" height="22" rx="5" fill="#FEF2F2" stroke="#FCA5A5" />
+              <text x="332" y="273" textAnchor="middle" fontFamily="IBM Plex Mono" fontSize="10.5" fontWeight="700" fill="#B91C1C">RST</text>
+            </svg>
+            <p style={{ fontSize: 13.5, textAlign: "center", color: "var(--ink-secondary)" }}>
+              Reused 4 times cleanly in CircuitVerse for <strong>R0, R1, R2, and R3</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // Slide 06: 4-Bit Register Part 2 (Live Simulator) — Chathwik
+  if (slideIndex === 5) {
     return <RegisterSim />;
   }
 
-  // Slide 06: How a Multiplexer & Demultiplexer Work
-  if (slideIndex === 5) {
+  // Slide 07: How a Multiplexer & Demultiplexer Work — Lokesh
+  if (slideIndex === 6) {
     return <MuxSim />;
   }
 
-  // Slide 07: How Our 4-Bit ALU Works
-  if (slideIndex === 6) {
+  // Slide 08: How Our 4-Bit ALU Works — Anilkumar
+  if (slideIndex === 7) {
     return <AluPipelineSim />;
   }
 
-  // Slide 08: System Architecture (5-Part Circuit)
-  if (slideIndex === 7) {
+  // Slide 09: System Architecture (5-Part Circuit) — Anilkumar
+  if (slideIndex === 8) {
     return (
-      <div style={{ display: "flex", flexDirection: "column", gap: 16, flex: 1 }}>
-        <div className="box anim-1" style={{ flex: 1.15, justifyContent: "center" }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: 12, flex: 1, minHeight: 0 }}>
+        <div className="box anim-1" style={{ flex: 1.05, justifyContent: "center", padding: "14px 20px" }}>
           <h2>How All 5 Parts Connect Together</h2>
           <ArchitecturePipelineSvg />
         </div>
 
-        <div className="grid-2" style={{ flex: 0.95 }}>
-          <div className="box accent-teal anim-2">
+        <div className="grid-2" style={{ flex: 0.9 }}>
+          <div className="box accent-teal anim-2" style={{ padding: "14px 20px", gap: 8 }}>
             <h3>Where Data Flows (4-Bit Wires)</h3>
-            <ul className="simple-list">
+            <ul className="simple-list" style={{ fontSize: 14.5, gap: 6 }}>
               <li><code className="code-chip">R0–R3</code> send their saved 4-bit numbers into the two MUXes.</li>
               <li>The <code className="code-chip">ALU</code> computes the math/logic answer (<code className="code-chip">ALU_RES</code>).</li>
               <li><code className="code-chip">Bus Mode Mux</code> puts the final data on <code className="code-chip">common_bus</code> and loops back to <code className="code-chip">R0–R3</code>.</li>
             </ul>
           </div>
-          <div className="box accent-green anim-3">
+          <div className="box accent-green anim-3" style={{ padding: "14px 20px", gap: 8 }}>
             <h3>How Control Signals Steer Everything</h3>
-            <ul className="simple-list">
+            <ul className="simple-list" style={{ fontSize: 14.5, gap: 6 }}>
               <li><code className="code-chip">src</code> &amp; <code className="code-chip">src_b</code> choose which registers we read.</li>
               <li><code className="code-chip">dst</code> &amp; <code className="code-chip">write</code> choose which single register saves the data.</li>
               <li><code className="code-chip">clk</code> triggers the save; <code className="code-chip">reset</code> clears all registers to <code className="code-chip">0000</code>.</li>
@@ -215,8 +302,8 @@ export function SlideBodyContent({ slideIndex }: { slideIndex: number }) {
     );
   }
 
-  // Slide 09: Components Used in Our Project
-  if (slideIndex === 8) {
+  // Slide 10: Components Used in Our Project — Anilkumar
+  if (slideIndex === 9) {
     const rows = [
       ["REG_4BIT (SubCircuit)", "4", "4-bit", "Saves a 4-bit number (R0–R3) when Enable = 1 and Clock ticks."],
       ["ALU_4BIT (SubCircuit)", "1", "4-bit", "Calculates ADD, SUB, AND, XOR and checks Carry and Zero flags."],
@@ -227,9 +314,9 @@ export function SlideBodyContent({ slideIndex }: { slideIndex: number }) {
       ["Tunnels", "30", "1/2/4-bit", "Connects Parts 1–5 wirelessly by name so the circuit stays neat."],
     ];
     return (
-      <div style={{ display: "flex", flexDirection: "column", gap: 16, flex: 1 }}>
-        <div style={{ flex: 1, display: "flex" }} className="anim-1">
-          <table className="simple-table fill-table">
+      <div style={{ display: "flex", flexDirection: "column", gap: 12, flex: 1, minHeight: 0 }}>
+        <div style={{ flex: 1, display: "flex", minHeight: 0 }} className="anim-1">
+          <table className="simple-table fill-table compact" style={{ fontSize: 14 }}>
           <thead>
             <tr>
               <th>Component Name</th>
@@ -250,17 +337,17 @@ export function SlideBodyContent({ slideIndex }: { slideIndex: number }) {
           </tbody>
           </table>
         </div>
-        <div className="note-banner anim-2">
-          <strong>Why SubCircuits?</strong> Putting the 4-bit Register (<code className="code-chip">REG_4BIT</code>) and ALU (<code className="code-chip">ALU_4BIT</code>) inside clean boxes makes the main circuit easy to read!
+        <div className="contrib-banner anim-2">
+          <strong>Contribution — LOKESH (252U1R1217):</strong> Built the 4-bit ALU (<code className="code-chip">ALU_4BIT</code>), integrated MUXes &amp; Hex/Binary displays, and verified tunnel wiring.
         </div>
       </div>
     );
   }
 
-  // Slide 10: Complete CircuitVerse Circuit Diagram
-  if (slideIndex === 9) {
+  // Slide 11: Complete CircuitVerse Circuit Diagram — Shishira
+  if (slideIndex === 10) {
     return (
-      <div style={{ display: "flex", flexDirection: "column", gap: 12, flex: 1, minHeight: 0 }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: 10, flex: 1, minHeight: 0 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
           <div className="tab-row">
             <button className={`tab-btn ${diagramTab === "5part" ? "active" : ""}`} onClick={() => setDiagramTab("5part")}>
@@ -270,12 +357,12 @@ export function SlideBodyContent({ slideIndex }: { slideIndex: number }) {
               Core Direct-Wired Common Bus
             </button>
           </div>
-          <span style={{ fontSize: 13, color: "var(--text-muted)", fontWeight: 600 }}>
+          <span style={{ fontSize: 13, color: "var(--ink-muted)", fontWeight: 600 }}>
             Built &amp; Tested in CircuitVerse
           </span>
         </div>
 
-        <div className="box anim-1" style={{ flex: 1, alignItems: "center", justifyContent: "center", background: "#FFFFFF", padding: 12, overflow: "hidden" }}>
+        <div className="box anim-1" style={{ flex: 1, minHeight: 0, alignItems: "center", justifyContent: "center", background: "#FFFFFF", padding: 10, overflow: "hidden" }}>
           <img
             src={diagramTab === "5part" ? "/circuit-5part.png" : "/circuit-core.png"}
             alt="Complete CircuitVerse Circuit Diagram"
@@ -286,8 +373,8 @@ export function SlideBodyContent({ slideIndex }: { slideIndex: number }) {
     );
   }
 
-  // Slide 11: Control Signals & Simple Truth Tables
-  if (slideIndex === 10) {
+  // Slide 12: Control Signals & Simple Truth Tables — Shishira
+  if (slideIndex === 11) {
     return (
       <div className="grid-2">
         <div style={{ display: "flex", flexDirection: "column", gap: 10, height: "100%", minHeight: 0 }} className="anim-1">
@@ -347,90 +434,61 @@ export function SlideBodyContent({ slideIndex }: { slideIndex: number }) {
     );
   }
 
-  // Slide 12: Real-World Uses, Limits & Future Upgrades
-  if (slideIndex === 11) {
+  // Slide 13: Real-World Uses, Limits & Future Upgrades — Shishira
+  if (slideIndex === 12) {
     return (
-      <div style={{ display: "flex", flexDirection: "column", gap: 16, flex: 1 }}>
-        <div className="box anim-1" style={{ flex: 1, justifyContent: "space-evenly" }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: 12, flex: 1, minHeight: 0 }}>
+        <div className="box anim-1" style={{ flex: 0.95, justifyContent: "space-evenly", padding: "16px 22px" }}>
           <h2>Where Is This Used in Real Life?</h2>
           <div className="grid-3">
             <div>
               <h3>Inside Real CPUs</h3>
-              <p style={{ fontSize: 15.5, lineHeight: 1.55, marginTop: 6 }}>
+              <p style={{ fontSize: 14.5, lineHeight: 1.5, marginTop: 4 }}>
                 Processors (like Intel, AMD, ARM) use shared internal buses to move numbers between CPU registers and the ALU.
               </p>
             </div>
             <div>
               <h3>Microcontrollers</h3>
-              <p style={{ fontSize: 15.5, lineHeight: 1.55, marginTop: 6 }}>
+              <p style={{ fontSize: 14.5, lineHeight: 1.5, marginTop: 4 }}>
                 Devices like Arduino/ARM chips use shared buses to connect memory, timers, and pins without extra wires.
               </p>
             </div>
             <div>
               <h3>Digital Calculators</h3>
-              <p style={{ fontSize: 15.5, lineHeight: 1.55, marginTop: 6 }}>
+              <p style={{ fontSize: 14.5, lineHeight: 1.5, marginTop: 4 }}>
                 Keypad numbers load into registers, go through the ALU for math, and display on 7-segment LEDs just like our Hex display.
               </p>
             </div>
           </div>
         </div>
 
-        <div className="grid-2" style={{ flex: 1 }}>
-          <div className="box accent-amber anim-2">
+        <div className="grid-2" style={{ flex: 0.95 }}>
+          <div className="box accent-amber anim-2" style={{ padding: "14px 20px", gap: 8 }}>
             <h2>Current Limitations</h2>
-            <ul className="simple-list" style={{ fontSize: 16 }}>
+            <ul className="simple-list" style={{ fontSize: 15, gap: 6 }}>
               <li>Works with <strong>4-bit numbers</strong> (0 to 15) right now.</li>
               <li>Moves <strong>one number at a time</strong> on the single bus.</li>
               <li>We click the control switches manually instead of reading a stored program.</li>
             </ul>
           </div>
-          <div className="box accent-green anim-3">
+          <div className="box accent-green anim-3" style={{ padding: "14px 20px", gap: 8 }}>
             <h2>Future Improvements</h2>
-            <ul className="simple-list" style={{ fontSize: 16 }}>
+            <ul className="simple-list" style={{ fontSize: 15, gap: 6 }}>
               <li>Upgrade registers, bus, and ALU from <strong>4-bit to 8-bit or 16-bit</strong>.</li>
               <li>Add <strong>RAM memory and a Program Counter</strong> to turn this into an 8-Bit Mini CPU!</li>
               <li>Add Shift Left / Shift Right operations inside the ALU.</li>
             </ul>
           </div>
         </div>
-      </div>
-    );
-  }
 
-  // Slide 13: Individual Contributions (LG-1)
-  if (slideIndex === 12) {
-    return (
-      <div style={{ display: "flex", flexDirection: "column", gap: 16, flex: 1 }}>
-        <div style={{ flex: 1, display: "flex" }} className="anim-1">
-          <table className="simple-table fill-table" style={{ fontSize: 15.5 }}>
-          <thead>
-            <tr>
-              <th>Member Name</th>
-              <th>Roll Number</th>
-              <th>Assigned Part in Circuit</th>
-              <th>What They Built &amp; Tested</th>
-            </tr>
-          </thead>
-          <tbody>
-            {GROUP_MEMBERS.map((m) => (
-              <tr key={m.roll}>
-                <td><strong>{m.name}</strong></td>
-                <td><code className="code-chip">{m.roll}</code></td>
-                <td><strong>{m.part}</strong></td>
-                <td>{m.role}</td>
-              </tr>
-            ))}
-          </tbody>
-          </table>
-        </div>
-        <div className="note-banner anim-2">
-          Each of the 5 members in <strong>LG-1</strong> built, wired, and verified their own labeled section inside <code className="code-chip">Register_Transfer_Common_Bus_Complete_And_Solo.cv</code>.
+        <div className="contrib-banner anim-3">
+          <strong>Contribution — SHISHIRA (252U1R1218):</strong> Documented truth tables, real-world CPU applications, project limitations, and presentation deliverables for <strong>LG-1</strong>.
         </div>
       </div>
     );
   }
 
-  // Slide 14: Conclusion, References & Thank You
+  // Slide 14: Conclusion, References & Thank You — Shishira
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 16, flex: 1 }}>
       <div className="grid-2" style={{ flex: 1.15 }}>

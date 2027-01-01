@@ -418,6 +418,21 @@ body,
   color: var(--emerald);
 }
 
+.contrib-banner {
+  background: #EEF2FF;
+  border: 1px solid #C7D2FE;
+  border-left: 3.5px solid var(--violet);
+  padding: 9px 15px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+}
+
+.contrib-banner strong {
+  color: #3730A3;
+}
+
 .simple-table {
   width: 100%;
   border-collapse: collapse;

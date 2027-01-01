@@ -9,54 +9,55 @@ export interface SlideInfo {
   id: number;
   title: string;
   section: string;
+  presenter: string;
 }
 
 export const GROUP_MEMBERS: MemberInfo[] = [
   {
-    name: "LOKESH",
-    roll: "252U1R1217",
-    part: "Part 1: Clock, Reset & Write Control",
-    role: "Built the Clock, Reset button, write/dst controls, and 1:4 Demux so only one register saves data at a time.",
-  },
-  {
-    name: "SHISHIRA",
-    roll: "252U1R1218",
-    part: "Part 2: 4-Bit Register Bank (REG_4BIT)",
-    role: "Built the reusable 4-bit Register (REG_4BIT) subcircuit for R0–R3 and prepared the CircuitVerse diagrams.",
+    name: "MANIKANTA",
+    roll: "252U1R1220",
+    part: "Common Bus & Control Flow",
+    role: "Designed the Common Bus transfer control logic, control signal routing, and Verilog bus model.",
   },
   {
     name: "CHATHWIK SRI SAI",
     roll: "252U1R1219",
-    part: "Part 3: Operand Multiplexers",
-    role: "Built the 4:1 Src A and Src B Multiplexers to pick any register (R0–R3) for transfers or ALU math.",
-  },
-  {
-    name: "MANIKANTA",
-    roll: "252U1R1220",
-    part: "Part 4: 4-Bit ALU & Control Logic",
-    role: "Built the 4-bit ALU (ADD, SUB, AND, XOR, Carry & Zero flags) and matched the Verilog code with truth tables.",
+    part: "4-Bit Register Bank (REG_4BIT)",
+    role: "Built the reusable 4-bit Register (REG_4BIT) using 4 D Flip-Flops for R0–R3 and verified Load, Hold & Reset.",
   },
   {
     name: "ANILKUMAR",
     roll: "252U1R1221",
-    part: "Part 5: Common Bus, Display & Testing",
-    role: "Built the Bus Mode Mux, Hex/Binary displays, feedback path, and verified the full circuit in CircuitVerse.",
+    part: "Multiplexers & Write Demux",
+    role: "Built the 4:1 Source/Bus Multiplexers and 1:4 Write-Enable Demux (EN0–EN3) so only one register writes.",
+  },
+  {
+    name: "LOKESH",
+    roll: "252U1R1217",
+    part: "4-Bit ALU, Architecture & Display",
+    role: "Built the 4-bit ALU (ADD, SUB, AND, XOR, Carry/Zero), Hex/Binary displays, and 5-part system integration.",
+  },
+  {
+    name: "SHISHIRA",
+    roll: "252U1R1218",
+    part: "Circuit Diagrams, Truth Tables & Docs",
+    role: "Assembled the CircuitVerse circuit diagrams, truth-table checks, test verification, and project summary.",
   },
 ];
 
 export const SLIDES: SlideInfo[] = [
-  { id: 1, title: "Title & Group Details", section: "COA Course Project • LG-1" },
-  { id: 2, title: "Why Do We Need a Common Bus?", section: "Introduction & Problem" },
-  { id: 3, title: "Project Objectives", section: "Our Main Goals" },
-  { id: 4, title: "How a Common Bus Transfers Data", section: "Animated Bus Flow" },
-  { id: 5, title: "How a 4-Bit Register Works", section: "Animated Simulation" },
-  { id: 6, title: "How a Multiplexer & Demultiplexer Work", section: "Animated Simulation" },
-  { id: 7, title: "How Our 4-Bit ALU Works", section: "Animated Simulation" },
-  { id: 8, title: "System Architecture (Our 5-Part Circuit)", section: "Block Diagram" },
-  { id: 9, title: "Components Used in Our Project", section: "Hardware Parts" },
-  { id: 10, title: "Complete CircuitVerse Circuit Diagram", section: "Real Circuit" },
-  { id: 11, title: "Control Signals & Simple Truth Tables", section: "How Signals Control Data" },
-  { id: 12, title: "Real-World Uses, Limits & Future Upgrades", section: "Applications & Scope" },
-  { id: 13, title: "Individual Contributions (LG-1)", section: "Team Work (5 Members)" },
-  { id: 14, title: "Conclusion & References", section: "Summary & Q&A" },
+  { id: 1, title: "Title & Group Details", section: "COA Course Project • LG-1", presenter: "MANIKANTA (252U1R1220)" },
+  { id: 2, title: "Why Do We Need a Common Bus?", section: "Introduction & Problem", presenter: "MANIKANTA (252U1R1220)" },
+  { id: 3, title: "Project Objectives", section: "Our Main Goals", presenter: "MANIKANTA (252U1R1220)" },
+  { id: 4, title: "How a Common Bus Transfers Data", section: "Animated Bus Flow", presenter: "MANIKANTA (252U1R1220)" },
+  { id: 5, title: "How a 4-Bit Register Works (Inside REG_4BIT)", section: "Register Architecture", presenter: "CHATHWIK SRI SAI (252U1R1219)" },
+  { id: 6, title: "How a 4-Bit Register Works (Live Simulator)", section: "Load, Hold & Reset", presenter: "CHATHWIK SRI SAI (252U1R1219)" },
+  { id: 7, title: "How a Multiplexer & Demultiplexer Work", section: "MUX & DEMUX Simulation", presenter: "ANILKUMAR (252U1R1221)" },
+  { id: 8, title: "How Our 4-Bit ALU Works", section: "ALU Simulation", presenter: "LOKESH (252U1R1217)" },
+  { id: 9, title: "System Architecture (Our 5-Part Circuit)", section: "Block Diagram", presenter: "LOKESH (252U1R1217)" },
+  { id: 10, title: "Components Used in Our Project", section: "Hardware Parts", presenter: "LOKESH (252U1R1217)" },
+  { id: 11, title: "Complete CircuitVerse Circuit Diagram", section: "Real Circuit", presenter: "SHISHIRA (252U1R1218)" },
+  { id: 12, title: "Control Signals & Simple Truth Tables", section: "How Signals Control Data", presenter: "SHISHIRA (252U1R1218)" },
+  { id: 13, title: "Real-World Uses, Limits & Future Upgrades", section: "Applications & Scope", presenter: "SHISHIRA (252U1R1218)" },
+  { id: 14, title: "Conclusion & References", section: "Summary & Q&A", presenter: "SHISHIRA (252U1R1218)" },
 ];

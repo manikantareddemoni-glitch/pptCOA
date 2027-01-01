@@ -88,11 +88,11 @@ export function HeroSchematicSvg() {
 
 export function ArchitecturePipelineSvg() {
   const stages = [
-    { num: "PART 1", title: "Write & Timing", sub: "clk, reset, write, dst\n1:4 Demux (EN0-EN3)", owner: "LOKESH", bg: "#EEF2FF", border: "#818CF8", text: "#4338CA" },
-    { num: "PART 2", title: "Register Bank", sub: "4x REG_4BIT\nR0, R1, R2, R3 [3:0]", owner: "SHISHIRA", bg: "#F8FAFC", border: "#CBD5E1", text: "#334155" },
-    { num: "PART 3", title: "Operand Muxes", sub: "Src A Mux (src)\nSrc B Mux (src_b)", owner: "CHATHWIK", bg: "#F0FDFA", border: "#2DD4BF", text: "#0F766E" },
-    { num: "PART 4", title: "4-Bit ALU", sub: "ADD, SUB, AND, XOR\nCout & Zero Flags", owner: "MANIKANTA", bg: "#FEF3C7", border: "#F59E0B", text: "#92400E" },
-    { num: "PART 5", title: "Bus & Display", sub: "Bus Mode Mux\ncommon_bus + HEX", owner: "ANILKUMAR", bg: "#ECFDF5", border: "#34D399", text: "#065F46" },
+    { num: "PART 1", title: "Bus & Control", sub: "common_bus routing\nTransfer & Timing", owner: "MANIKANTA", bg: "#EEF2FF", border: "#818CF8", text: "#4338CA" },
+    { num: "PART 2", title: "Register Bank", sub: "4x REG_4BIT (D-FF)\nR0, R1, R2, R3 [3:0]", owner: "CHATHWIK", bg: "#F8FAFC", border: "#CBD5E1", text: "#334155" },
+    { num: "PART 3", title: "MUX & DEMUX", sub: "Src A/B 4:1 MUX\n1:4 Write Demux", owner: "ANILKUMAR", bg: "#F0FDFA", border: "#2DD4BF", text: "#0F766E" },
+    { num: "PART 4", title: "ALU & Displays", sub: "ADD, SUB, AND, XOR\nBus Mode + HEX", owner: "LOKESH", bg: "#FEF3C7", border: "#F59E0B", text: "#92400E" },
+    { num: "PART 5", title: "Circuit & Verify", sub: "Full CircuitVerse\nTruth Tables & Docs", owner: "SHISHIRA", bg: "#ECFDF5", border: "#34D399", text: "#065F46" },
   ];
 
   return (

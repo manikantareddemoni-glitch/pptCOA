@@ -50,7 +50,8 @@ export function RegisterSim() {
   };
 
   return (
-    <div className="md-columns" style={{ gap: 14 }}>
+    <div style={{ display: "flex", flexDirection: "column", gap: 10, flex: 1, minHeight: 0 }}>
+      <div className="md-columns" style={{ gap: 14 }}>
       <div className="md-card" style={{ gap: 10 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
           <h3>What Does a 4-Bit Register Do?</h3>
@@ -124,7 +125,7 @@ export function RegisterSim() {
           <span className={en ? "pill-dst" : "pill-warn"}>{en ? "EN = 1 (ARMED)" : "EN = 0 (LOCKED)"}</span>
         </div>
 
-        <svg viewBox="0 0 520 320" style={{ width: "100%", flex: 1 }}>
+        <svg viewBox="0 0 520 320" style={{ width: "100%", flex: 1, maxHeight: 330 }}>
           <defs>
             <marker id="regArr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
               <path d="M0,1 L7,4 L0,7 Z" fill="#4F46E5" />
@@ -196,6 +197,11 @@ export function RegisterSim() {
             Q = {toBin4(qVal)}
           </text>
         </svg>
+      </div>
+    </div>
+
+      <div className="contrib-banner">
+        <strong>Contribution — CHATHWIK SRI SAI (252U1R1219):</strong> Built and tested the <code className="code-chip">REG_4BIT</code> subcircuit for <code className="code-chip">R0–R3</code> and verified live Load, Hold (<code className="code-chip">EN=0</code>), and Reset.
       </div>
     </div>
   );
