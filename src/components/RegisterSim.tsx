@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { RotateCcw, Zap } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Pause, Play, RotateCcw, Zap } from "lucide-react";
 
 const toBin4 = (n: number) => (n & 0xf).toString(2).padStart(4, "0");
 
@@ -9,51 +9,85 @@ export function RegisterSim() {
   const [qVal, setQVal] = useState(0);
   const [clkAnim, setClkAnim] = useState(false);
   const [rstAnim, setRstAnim] = useState(false);
-  const [status, setStatus] = useState("Set D[3:0] and EN, then pulse CLK ↑ to observe edge-triggered capture.");
+  const [autoDemo, setAutoDemo] = useState(true);
+  const [status, setStatus] = useState("Auto-demo is running — or click D bits and Pulse CLK ↑ yourself!");
 
-  const pulseClk = () => {
+  const pulseClk = (nextD?: number) => {
+    const val = nextD !== undefined ? nextD : dVal;
     setClkAnim(true);
-    window.setTimeout(() => setClkAnim(false), 650);
+    window.setTimeout(() => setClkAnim(false), 700);
     if (en) {
-      setQVal(dVal);
-      setStatus(`CLK ↑ & EN=1 → Captured D (${toBin4(dVal)}) into Q!`);
+      setQVal(val);
+      setStatus(`Clock ticked (0 → 1) & EN=1 → Saved ${toBin4(val)} into Q!`);
     } else {
-      setStatus(`CLK ↑ & EN=0 → Write disabled! Q holds ${toBin4(qVal)}.`);
+      setStatus(`Clock ticked, but EN=0 → Register locked! Q stays ${toBin4(qVal)}.`);
     }
   };
 
+  useEffect(() => {
+    if (!autoDemo) return;
+    const sample = [10, 5, 12, 3];
+    let idx = 0;
+    const id = window.setInterval(() => {
+      idx = (idx + 1) % sample.length;
+      const next = sample[idx];
+      setDVal(next);
+      setEn(true);
+      setClkAnim(true);
+      window.setTimeout(() => setClkAnim(false), 700);
+      setQVal(next);
+      setStatus(`Auto-Demo: Clock ticked (0 → 1) → Saved D=${toBin4(next)} into Q!`);
+    }, 2400);
+    return () => clearInterval(id);
+  }, [autoDemo]);
+
   const triggerReset = () => {
+    setAutoDemo(false);
     setRstAnim(true);
-    window.setTimeout(() => setRstAnim(false), 550);
+    window.setTimeout(() => setRstAnim(false), 600);
     setQVal(0);
-    setStatus("RST=1 (Async) → Register immediately cleared to 0000 without waiting for CLK.");
+    setStatus("Reset pressed → Register cleared immediately to 0000!");
   };
 
   return (
     <div className="md-columns" style={{ gap: 14 }}>
-      {/* Left: Controls + Explanation */}
+      {/* Left: Simple English Explanation + Controls */}
       <div className="md-card" style={{ gap: 10 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <h3>How a 4-Bit Register (REG_4BIT) Works</h3>
-          <span className="pill-src">D FLIP-FLOP</span>
+          <h3>What Does a 4-Bit Register Do?</h3>
+          <button
+            className="nav-btn"
+            style={{ height: 30, fontSize: 12, padding: "0 10px" }}
+            onClick={() => setAutoDemo((a) => !a)}
+          >
+            {autoDemo ? <Pause size={13} /> : <Play size={13} />}
+            {autoDemo ? "Pause Auto" : "Auto Demo"}
+          </button>
         </div>
 
-        <ul className="md-list" style={{ fontSize: 12.8 }}>
-          <li><strong>Data Input <code className="md-inline-code">D[3:0]</code>:</strong> 4-bit value arriving from <code className="md-inline-code">common_bus</code>.</li>
-          <li><strong>Enable <code className="md-inline-code">EN</code>:</strong> Only loads when <code className="md-inline-code">EN = 1</code> (from 1:4 Demux); otherwise holds <code className="md-inline-code">Q</code>.</li>
-          <li><strong>Clock <code className="md-inline-code">CLK ↑</code>:</strong> Rising edge (<code className="md-inline-code">0 → 1</code>) updates <code className="md-inline-code">Q ← D</code> synchronously.</li>
-          <li><strong>Reset <code className="md-inline-code">RST</code>:</strong> Asynchronous clear resets <code className="md-inline-code">Q = 0000</code> immediately.</li>
+        <ul className="md-list" style={{ fontSize: 14 }}>
+          <li><strong>Memory Box:</strong> A register stores <strong>4 bits</strong> (like <code className="md-inline-code">1010</code>).</li>
+          <li><strong>When <code className="md-inline-code">EN = 1</code>:</strong> On a clock tick (<code className="md-inline-code">0 → 1</code>), it saves <code className="md-inline-code">D</code> into <code className="md-inline-code">Q</code>.</li>
+          <li><strong>When <code className="md-inline-code">EN = 0</code>:</strong> It ignores the clock and keeps its old number.</li>
+          <li><strong>Reset (<code className="md-inline-code">RST</code>):</strong> Clears the register to <code className="md-inline-code">0000</code> right away.</li>
         </ul>
 
-        <div style={{ background: "var(--color-bg-slide)", border: "1px solid var(--color-border)", borderRadius: 8, padding: 11, display: "flex", flexDirection: "column", gap: 9 }}>
+        <div style={{ background: "#FFFFFF", border: "1px solid var(--border)", borderRadius: 8, padding: 11, display: "flex", flexDirection: "column", gap: 9 }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
             <div>
-              <div className="notes-stat-label" style={{ marginBottom: 4 }}>DATA INPUT D[3:0] = {toBin4(dVal)} (DEC {dVal})</div>
+              <div className="notes-stat-label" style={{ marginBottom: 4 }}>INPUT D = {toBin4(dVal)} (DEC {dVal})</div>
               <div style={{ display: "flex", gap: 5 }}>
                 {[3, 2, 1, 0].map((b) => {
                   const on = ((dVal >> b) & 1) === 1;
                   return (
-                    <button key={b} className={`bit-btn ${on ? "active" : ""}`} onClick={() => setDVal((v) => v ^ (1 << b))}>
+                    <button
+                      key={b}
+                      className={`bit-btn ${on ? "active" : ""}`}
+                      onClick={() => {
+                        setAutoDemo(false);
+                        setDVal((v) => v ^ (1 << b));
+                      }}
+                    >
                       {on ? "1" : "0"}
                     </button>
                   );
@@ -64,23 +98,23 @@ export function RegisterSim() {
             <div>
               <div className="notes-stat-label" style={{ marginBottom: 4 }}>ENABLE (EN)</div>
               <div style={{ display: "flex", gap: 5 }}>
-                <button className={`bit-btn green ${en ? "active" : ""}`} onClick={() => setEn(true)}>1 (Load)</button>
-                <button className={`bit-btn ${!en ? "active" : ""}`} onClick={() => setEn(false)}>0 (Hold)</button>
+                <button className={`bit-btn green ${en ? "active" : ""}`} onClick={() => { setAutoDemo(false); setEn(true); }}>1 (Save)</button>
+                <button className={`bit-btn ${!en ? "active" : ""}`} onClick={() => { setAutoDemo(false); setEn(false); }}>0 (Lock)</button>
               </div>
             </div>
           </div>
 
           <div style={{ display: "flex", gap: 8 }}>
-            <button className="bar-btn primary mono-btn" style={{ flex: 1, justifyContent: "center" }} onClick={pulseClk}>
-              <Zap size={14} /> Pulse CLK ↑ (0 → 1)
+            <button className="bar-btn primary mono-btn" style={{ flex: 1, justifyContent: "center" }} onClick={() => { setAutoDemo(false); pulseClk(); }}>
+              <Zap size={14} /> Pulse Clock (CLK ↑)
             </button>
-            <button className="bar-btn mono-btn" style={{ border: "1px solid var(--color-danger-border)", color: "var(--color-danger-text)", background: "var(--color-danger-bg)" }} onClick={triggerReset}>
-              <RotateCcw size={14} /> Async Reset
+            <button className="bar-btn mono-btn" style={{ borderColor: "#FCA5A5", color: "#B91C1C", background: "#FEE2E2" }} onClick={triggerReset}>
+              <RotateCcw size={14} /> Reset
             </button>
           </div>
         </div>
 
-        <div className="callout-box" style={{ marginTop: "auto", fontFamily: "var(--font-mono)", fontSize: 11.5 }}>
+        <div className="callout-box" style={{ marginTop: "auto", fontSize: 13 }}>
           {status}
         </div>
       </div>
@@ -92,7 +126,7 @@ export function RegisterSim() {
           <span className={en ? "pill-dst" : "pill-warn"}>{en ? "EN = 1 (ARMED)" : "EN = 0 (LOCKED)"}</span>
         </div>
 
-        <svg viewBox="0 0 520 320" style={{ width: "100%", height: "290px" }}>
+        <svg viewBox="0 0 520 320" style={{ width: "100%", flex: 1 }}>
           <defs>
             <marker id="regArr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
               <path d="M0,1 L7,4 L0,7 Z" fill="#1D4ED8" />

@@ -14,7 +14,7 @@ Interactive Computer Organization and Architecture (COA) course project presenta
 
 ## Project Files
 
-- `src/` — Clean, classic 13-slide COA presentation web app covering all 16 PPT requirements (`1280×720` scaled layout, live Register/MUX/ALU/Common Bus demos, real CircuitVerse diagrams, Print/PDF export)
+- `src/` — Sleek 14-slide COA presentation web app in simple English with directional slide-change transitions, auto-playing & interactive animations (Register, Multiplexer/Demultiplexer, Common Bus Flow, 4-Bit ALU), real CircuitVerse diagrams, and Print/PDF export
 - `circuits/Register_Transfer_Common_Bus_Complete_And_Solo.cv` — Combined CircuitVerse file (5 individual parts + complete wired circuit side-by-side)
 - `circuits/Register_Transfer_Common_Bus_Upgraded.cv` — 5-part modular CircuitVerse project
 - `circuits/Register_Transfer_Common_Bus.v` — Original Verilog HDL source

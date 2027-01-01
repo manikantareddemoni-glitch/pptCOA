@@ -5,14 +5,21 @@ import { SlideBodyContent } from "./components/SlideContent";
 
 export function App() {
   const [slideIdx, setSlideIdx] = useState(0);
+  const [navDir, setNavDir] = useState<"next" | "prev">("next");
   const [scale, setScale] = useState(1);
   const [isFullscreen, setIsFullscreen] = useState(false);
 
   const total = SLIDES.length;
   const slide = SLIDES[slideIdx];
 
-  const goPrev = useCallback(() => setSlideIdx((i) => Math.max(0, i - 1)), []);
-  const goNext = useCallback(() => setSlideIdx((i) => Math.min(total - 1, i + 1)), [total]);
+  const goPrev = useCallback(() => {
+    setNavDir("prev");
+    setSlideIdx((i) => Math.max(0, i - 1));
+  }, []);
+  const goNext = useCallback(() => {
+    setNavDir("next");
+    setSlideIdx((i) => Math.min(total - 1, i + 1));
+  }, [total]);
 
   const toggleFullscreen = useCallback(() => {
     if (!document.fullscreenElement) {
@@ -75,7 +82,7 @@ export function App() {
             </header>
 
             {/* Slide Content */}
-            <main key={slide.id} className="ppt-body">
+            <main key={slide.id} className={`ppt-body ${navDir === "next" ? "dir-next" : "dir-prev"}`}>
               {slideIdx > 0 && (
                 <div className="ppt-slide-heading">
                   <h1>{slide.title}</h1>
@@ -92,6 +99,9 @@ export function App() {
             <footer className="ppt-footer">
               <span>Computer Organization and Architecture (COA) • CircuitVerse Project</span>
               <span>LG-1 • LOKESH • SHISHIRA • CHATHWIK SRI SAI • MANIKANTA • ANILKUMAR</span>
+              <div className="ppt-progress-track">
+                <div className="ppt-progress-fill" style={{ width: `${((slideIdx + 1) / total) * 100}%` }} />
+              </div>
             </footer>
           </div>
         </div>
@@ -107,7 +117,11 @@ export function App() {
           <select
             className="slide-select"
             value={slideIdx}
-            onChange={(e) => setSlideIdx(Number(e.target.value))}
+            onChange={(e) => {
+              const target = Number(e.target.value);
+              setNavDir(target >= slideIdx ? "next" : "prev");
+              setSlideIdx(target);
+            }}
             aria-label="Select Slide"
           >
             {SLIDES.map((s, idx) => (

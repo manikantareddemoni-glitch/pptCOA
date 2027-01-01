@@ -63,7 +63,7 @@ export function AluPipelineSim() {
           </div>
         </div>
 
-        <svg viewBox="0 0 600 280" style={{ width: "100%", height: "265px" }}>
+        <svg viewBox="0 0 600 280" style={{ width: "100%", flex: 1 }}>
           <defs>
             <marker id="aluArr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
               <path d="M0,1 L7,4 L0,7 Z" fill="#1D4ED8" />
